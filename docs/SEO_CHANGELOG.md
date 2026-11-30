@@ -1,5 +1,112 @@
 # SEO change log
 
+## 2026-11-24: September 2027 unavailability in the booked-date notice
+
+- The "Fully booked" line on all five inquiry forms (home, wedding, Alameda,
+  San Leandro, Pleasanton) now ends with "Sept 2027", and date groups are
+  separated by commas ("Dec 4-5, 12-13, 19, Sept 2027").
+- Long-term blocks live in `blocked-dates.json` (`label`, `from`, `until`),
+  separate from `availability.json`, which the Google Sheet sync rewrites. A
+  block shows until its `until` date; booked dates inside a block are folded
+  into its label.
+- Validation: `npm test` (new block cases, plus 3,000 generated date lists
+  matching the previous output apart from the separator), `check_seo.py`, and
+  browser checks of all five pages, including either JSON file failing to load.
+
+## 2026-11-23: Homepage local links moved to footer
+
+- Replaced the mid-page "Planning by city or venue?" pill box on
+  https://handsomephotobooth.com/ with an "Areas we serve" link row in the
+  footer. Same five links (Bay Area Weddings, Alameda, San Leandro, Pleasanton,
+  Pricing & Add-On Guide), so homepage internal links to the city pages remain.
+- Validation: `python3 scripts/check_seo.py`, `npm test`, and footer layout
+  checks at 375px and 1280px with no horizontal overflow.
+- PR: https://github.com/leokyeung/handsomephotobooth/pull/87.
+- Follow-up: moved the "Areas we serve" row below the Instagram icon, above
+  the copyright line.
+
+## 2026-11-22: Pleasanton page modern redesign
+
+- Redesigned https://handsomephotobooth.com/pleasanton-photo-booth-rental.html
+  with a photo-first hero (Palm Event Center portrait with the Casa Real print),
+  review cards, a full 3-Hour Glam Package card matching the homepage
+  inclusions and add-ons, venue booth-spot cards over owner-supplied Casa Real
+  and Palm Event Center photos, timing/setup tip cards, a card-style FAQ
+  accordion, and a simpler two-column inquiry form ("Check my date").
+- Trimmed copy without losing target terms: removed the byline, duplicate
+  add-on and service-area sentences, the alternate timeline option, and the
+  Wi-Fi/hotspot wording (owner confirmed both venues have reliable Wi-Fi). The
+  last FAQ is now "Can you match our wedding stationery and colors?" in both the
+  visible FAQ and `FAQPage` schema.
+- Replaced shared blog styles on this page with `assets/css/pleasanton.css`;
+  hero preload now targets the Palm Event Center portrait. Sitemap `lastmod`
+  updated.
+- Validation: `python3 scripts/check_seo.py` (12 pages), `npm test`, intercepted
+  success/rejection submissions in a local browser (no inquiry sent), and
+  desktop/mobile layout checks at 1280px and 375px with no horizontal overflow.
+- Owner follow-up: confirm permission to use the Casa Real and Palm Event
+  Center venue photos.
+- PR: https://github.com/leokyeung/handsomephotobooth/pull/81.
+- Fix: restored the gallery grid rule dropped from `pleasanton.css` so the
+  "Real wedding photo booth moments" photos lay out as designed; stylesheet
+  version bumped. Layout verified identical to the approved preview at
+  375px and 1280px.
+- Centered the logo, rating, review count, and links in each review card.
+- Removed the "See the $899 package" hero link; the header nav still links to the package card.
+- Renamed the generic "Plan your booth." heading to "Pleasanton photo booth
+  package & pricing" to strengthen the pricing-section signal.
+
+## 2026-11-22: Pleasanton page: real photos, venue facts, trimmed copy
+
+- Pleasanton hero is now an owner-supplied Ruby Hill wedding strip; gallery is
+  four owner-supplied photos labeled by venue (two Palm Event Center, two Casa
+  Real) with venue-specific alt text; added an owner-supplied review from
+  Megan (Palm Event Center) in place of an unrelated quote.
+- Removed unverified venue details (room names, lighting, "regularly") and kept
+  only what the owner confirmed: many weddings at both Palm Event Center and
+  Casa Real. Cut the duplicate package bullet list, sample-schedule table, and
+  scrapbook paragraph; reduced "Tri-Valley" from 11 mentions to 2.
+- FAQ text and `FAQPage` schema kept in sync; contact section trimmed.
+- Photos are WebP-optimized for the Pleasanton page (hero 26-48 KB, gallery
+  tiles 16-65 KB at displayed size, full size only in the lightbox), cutting
+  image weight from over 1 MB to about 140 KB; preload fixed to avoid a double
+  hero download; page scripts deferred.
+- Hero attributed to Casa Real at Ruby Hill Winery; booth placement at each
+  venue added from owner-supplied facts; guessed Wi-Fi/venue wording removed.
+- Form status messages centered; success message no longer names the city on
+  the three city pages.
+- Owner follow-up: confirm the featured guests and Megan agreed to public use;
+  submit the sitemap in Google Search Console and request indexing for the
+  Pleasanton page. Consider softening the "capture and printing run locally
+  without internet" wording on the San Leandro and Alameda FAQs unless confirmed.
+
+## 2026-11-21: Pleasanton venue page and East Bay landing-page upgrades
+
+- Added [Pleasanton](https://handsomephotobooth.com/pleasanton-photo-booth-rental.html)
+  page targeting Casa Real at Ruby Hill Winery and Palm Event Center in the
+  Vineyard (owner-confirmed repeat experience) with Service, BreadcrumbList,
+  and 5-question FAQPage JSON-LD and no invented street address.
+- Upgraded [Alameda](https://handsomephotobooth.com/alameda-photo-booth-rental.html)
+  and [San Leandro](https://handsomephotobooth.com/san-leandro-photo-booth-rental.html)
+  into landing pages: review strip, captioned lightbox gallery, package
+  combination table, named local venue guidance, inline quote form, WebPage and
+  LocalBusiness `sameAs` schema, Twitter/geo metadata, and 5 FAQs.
+- Removed the discontinued Facebook Customer Chat SDK from the three city pages
+  and preloaded each hero image.
+- Linked the city pages from the homepage (visible link bar), wedding page
+  (city grid now visible on mobile), cost guide, timeline, checklist, and
+  open-air guides. Added the Pleasanton URL to `sitemap.xml` and `llms.txt`.
+- Extended inquiry/availability tests to the three city pages.
+- Follow-up: city page FAQs are now closed-by-default expandable accordions
+  (native `details`/`summary`, answers stay in the HTML and match `FAQPage`
+  schema); removed the duplicate "Quick booking details" panel in favor of a
+  one-line summary above a centered form; form button label is now "Submit".
+- Validation: `python3 scripts/check_seo.py` (12 pages), `npm test`, and
+  desktop/mobile browser checks (no horizontal overflow at 1280/768/390/320px,
+  intercepted `generate_lead` event, lightbox opens).
+- Owner follow-up: provide approved venue photos to replace generic hero
+  images; update Google Business Profile website links to the city pages.
+
 ## 2026-11-11: Simplified homepage and wedding page footers
 
 - Removed the footer Contact details from https://handsomephotobooth.com/
