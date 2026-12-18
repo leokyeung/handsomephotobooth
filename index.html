@@ -15,6 +15,7 @@
       gtag("js", new Date());
 
       gtag("config", "G-6RDG7BCNMX");
+      gtag("config", "AW-18643246129");
     </script>
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://handsomephotobooth.com/" />
@@ -46,6 +47,9 @@
 script-src 'self' 'unsafe-inline' 'unsafe-eval'
   https://www.googletagmanager.com
   https://www.google-analytics.com
+  https://www.googleadservices.com
+  https://www.google.com
+  https://googleads.g.doubleclick.net
   https://ajax.googleapis.com
   https://cdnjs.cloudflare.com
   https://static.cloudflareinsights.com;
@@ -58,14 +62,21 @@ script-src 'self' 'unsafe-inline' 'unsafe-eval'
   img-src 'self' data: blob:
     https://i.ibb.co
     https://*.google-analytics.com
+    https://www.googletagmanager.com
+    https://www.googleadservices.com
+    https://www.google.com
+    https://googleads.g.doubleclick.net
     https://cdnjs.cloudflare.com;
   media-src 'self';
 connect-src 'self'
   https://*.google-analytics.com
   https://www.googletagmanager.com
+  https://www.googleadservices.com
+  https://www.google.com
+  https://*.doubleclick.net
   https://formspree.io
   https://cloudflareinsights.com;
-  frame-src 'none';
+  frame-src https://td.doubleclick.net https://googleads.g.doubleclick.net;
   object-src 'none';
   base-uri 'self';
   form-action 'self' https://formspree.io;
