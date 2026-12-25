@@ -32,6 +32,24 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
         }, result);
         const form = page.locator('[data-ajax-form]');
         const type = form.locator('[name="Event Type"]');
+        if (result === 'success') {
+          const pairs = [['Event Date', 'Number of Guest']];
+          if (await type.isVisible()) pairs.push(['Event Type', 'Venue or City']);
+          for (const width of [390, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            for (const [first, second] of pairs) {
+              // Measure both fields in one frame while the page reflows after resize.
+              const [a, b] = await form.evaluate((el, names) => names.map(name =>
+                el.elements.namedItem(name).getBoundingClientRect().toJSON()
+              ), [first, second]);
+              if (width === 390) {
+                assert.ok(b.y >= a.y + a.height && Math.abs(a.x - b.x) < 1, first + ' should stack above ' + second);
+              } else {
+                assert.ok(b.x >= a.x + a.width && Math.abs(a.y - b.y) < 1, first + ' should sit beside ' + second);
+              }
+            }
+          }
+        }
         if (path === '/bay-area-wedding-photo-booth.html') {
           assert.equal(await type.isVisible(), false);
           assert.equal(await type.inputValue(), 'Wedding');

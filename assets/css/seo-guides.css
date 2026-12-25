@@ -782,6 +782,23 @@
   text-underline-offset: 0.18em;
 }
 
+/* Keep the existing field order and stack each pair on small screens. */
+@media (min-width: 769px) {
+  form.inquiry-grid:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
+  .inquiry-grid > :not(.inquiry-half) {
+    grid-column: 1 / -1;
+  }
+
+  .inquiry-grid > .inquiry-half {
+    min-width: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .city-landing .review-platforms {
     grid-template-columns: repeat(2, minmax(0, 1fr));
