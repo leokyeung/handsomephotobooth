@@ -31,6 +31,23 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
           };
         }, result);
         const form = page.locator('[data-ajax-form]');
+        const combined = form.locator('[name="Event Type & Location"]');
+        assert.equal(await combined.evaluate(el => el.validity.valueMissing), true);
+        assert.equal(await form.locator('input:visible, select:visible, textarea:visible').count(), 7);
+        if (result === 'success') {
+          for (const width of [390, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            // Measure both fields in one frame while the page reflows after resize.
+            const [date, guests] = await form.evaluate(el =>
+              ['Event Date', 'Number of Guest'].map(name => el.elements.namedItem(name).getBoundingClientRect().toJSON())
+            );
+            if (width === 390) {
+              assert.ok(guests.y >= date.y + date.height && Math.abs(date.x - guests.x) < 1);
+            } else {
+              assert.ok(guests.x >= date.x + date.width && Math.abs(date.y - guests.y) < 1);
+            }
+          }
+        }
         await form.locator('[name="Name"]').fill('SEO verification');
         await form.locator('[name="Email"]').fill('test@example.invalid');
         await form.locator('[name="Source"]').selectOption('Google');
@@ -39,7 +56,15 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
           const type = await input.getAttribute('type');
           await input.fill(type === 'date' ? '2027-05-15' : 'Intercepted test. No real inquiry.');
         }
+        await combined.fill('Pleasanton');
+        const pending = page.waitForRequest(req => req.method() === 'POST' && req.url().startsWith('https://formspree.io/'));
         await form.locator('[type="submit"]').click();
+        const request = await pending;
+        const payload = await new Response(request.postDataBuffer(), { headers: request.headers() }).formData();
+        const wedding = path === '/bay-area-wedding-photo-booth.html';
+        assert.deepEqual(payload.getAll('Event Type & Location'), [wedding ? 'Wedding in Pleasanton' : 'Pleasanton']);
+        assert.equal(payload.has('Event Type'), false);
+        assert.equal(payload.has('Venue or City'), false);
         const status = page.locator('[data-form-status]');
         if (result === 'failure') {
           await page.waitForFunction(() => document.querySelector('[data-form-status]').classList.contains('form-status-error'));
