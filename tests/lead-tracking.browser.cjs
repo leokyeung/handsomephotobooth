@@ -33,20 +33,16 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
         const form = page.locator('[data-ajax-form]');
         const type = form.locator('[name="Event Type"]');
         if (result === 'success') {
-          const pairs = [['Event Date', 'Number of Guest']];
-          if (await type.isVisible()) pairs.push(['Event Type', 'Venue or City']);
           for (const width of [390, 1440]) {
             await page.setViewportSize({ width, height: 900 });
-            for (const [first, second] of pairs) {
-              // Measure both fields in one frame while the page reflows after resize.
-              const [a, b] = await form.evaluate((el, names) => names.map(name =>
-                el.elements.namedItem(name).getBoundingClientRect().toJSON()
-              ), [first, second]);
-              if (width === 390) {
-                assert.ok(b.y >= a.y + a.height && Math.abs(a.x - b.x) < 1, first + ' should stack above ' + second);
-              } else {
-                assert.ok(b.x >= a.x + a.width && Math.abs(a.y - b.y) < 1, first + ' should sit beside ' + second);
-              }
+            // Measure both fields in one frame while the page reflows after resize.
+            const [date, guests] = await form.evaluate(el =>
+              ['Event Date', 'Number of Guest'].map(name => el.elements.namedItem(name).getBoundingClientRect().toJSON())
+            );
+            if (width === 390) {
+              assert.ok(guests.y >= date.y + date.height && Math.abs(date.x - guests.x) < 1);
+            } else {
+              assert.ok(guests.x >= date.x + date.width && Math.abs(date.y - guests.y) < 1);
             }
           }
         }
@@ -54,8 +50,10 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
           assert.equal(await type.isVisible(), false);
           assert.equal(await type.inputValue(), 'Wedding');
         } else {
-          assert.equal(await type.evaluate(el => el.validity.valueMissing), true);
-          await type.selectOption('Corporate Event');
+          assert.equal(await type.count(), 0);
+          assert.equal(await form.locator('[name="Venue or City"]').count(), 0);
+          const combined = form.locator('[name="Event Type & Location"]');
+          assert.equal(await combined.evaluate(el => el.validity.valueMissing), true);
         }
         await form.locator('[name="Name"]').fill('SEO verification');
         await form.locator('[name="Email"]').fill('test@example.invalid');

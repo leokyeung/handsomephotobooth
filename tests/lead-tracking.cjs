@@ -24,11 +24,10 @@ function visit(path, previous, referrer) {
   };
   w.eval(script);
   const form = w.document.querySelector('[data-ajax-form]');
-  form.elements.namedItem('Event Type').value = 'Corporate Event';
+  form.elements.namedItem('Event Type & Location').value = 'Corporate Event in Oakland {{Email}}';
   form.elements.namedItem('Event Date').value = 'Flexible';
-  form.elements.namedItem('Venue or City').value = 'Oakland {{Email}}';
   form.dispatchEvent(new w.Event('submit', { cancelable: true }));
-  assert.equal(data.get('subject'), '🏢 Corporate Event · Flexible · Oakland Email');
+  assert.equal(data.get('subject'), 'Corporate Event in Oakland Email · Flexible');
   const stored = previous !== 'blocked' && w.sessionStorage.getItem('inquiryVisit');
   w.close();
   return { stored, data };
@@ -90,19 +89,22 @@ function visit(path, previous, referrer) {
       const field = name => form.elements.namedItem(name);
       const wedding = file === 'bay-area-wedding-photo-booth.html';
       const type = field('Event Type');
-      assert.equal(field('Event Type & Location'), null);
-      assert.equal(field('Venue or City').required, true);
+      const combined = field('Event Type & Location');
+      const details = result === 'success' ? 'Pleasanton' : 'Birthday Party in Pleasanton';
       if (wedding) {
+        assert.equal(combined, null);
         assert.equal(type.type, 'hidden');
         assert.equal(type.value, 'Wedding');
+        assert.equal(field('Venue or City').required, true);
+        field('Venue or City').value = 'Pleasanton';
       } else {
-        assert.equal(type.validity.valueMissing, true);
-        assert.deepEqual(Array.from(type.options, option => option.value),
-          ['', 'Wedding', 'Corporate Event', 'Birthday Party', 'Graduation', 'Holiday Party', 'Baby Shower', 'Engagement Party', 'Other']);
-        type.value = 'Birthday Party';
+        assert.equal(type, null);
+        assert.equal(field('Venue or City'), null);
+        assert.equal(combined.type, 'text');
+        assert.equal(combined.validity.valueMissing, true);
+        combined.value = details;
       }
       field('Name').value = 'Jessica Wong';
-      field('Venue or City').value = 'Pleasanton';
       field('Event Date').value = field('Event Date').type === 'date' ? '2027-06-12' : '6/12/2027';
       field('Source').value = 'Referral';
       form.querySelector('[name="Email"]').value = 'test@example.invalid';
@@ -127,9 +129,12 @@ function visit(path, previous, referrer) {
       await tick(); await tick();
       const status = w.document.querySelector('[data-form-status]');
       assert.equal(calls, 1);
-      assert.equal(payload.get('Event Type'), wedding ? 'Wedding' : 'Birthday Party');
-      assert.equal(payload.get('Venue or City'), 'Pleasanton');
-      assert.equal(payload.get('subject'), (wedding ? '💍 Wedding' : '🎂 Birthday Party') + ' · Jessica · Jun 12, 2027 · Pleasanton');
+      assert.equal(payload.get('Event Type'), wedding ? 'Wedding' : null);
+      assert.equal(payload.get('Venue or City'), wedding ? 'Pleasanton' : null);
+      assert.equal(payload.get('Event Type & Location'), wedding ? null : details);
+      assert.equal(payload.get('subject'), wedding
+        ? '💍 Wedding · Jessica · Jun 12, 2027 · Pleasanton'
+        : details + ' · Jessica · Jun 12, 2027');
       assert.equal(payload.get('Source'), 'Referral');
       assert.equal(payload.get('Latest source'), paid ? 'Google Ads' : 'www.google.com');
       assert.equal(payload.get('Landing page'), pagePath);

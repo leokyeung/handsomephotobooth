@@ -95,14 +95,16 @@
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
-  function inquirySubject(form, data) {
-    var type = form.elements.namedItem('Event Type');
-    var label = type.value === 'Wedding' ? '💍 Wedding' : type.selectedOptions[0].text;
+  function inquirySubject(data) {
+    // Keep the customer's description intact. A city or campaign alone can't tell us the event.
+    var weddingPage = data.get('Event Type') === 'Wedding';
+    var details = clean(data.get('Event Type & Location'), 80);
+    var label = weddingPage ? '💍 Wedding' : details || 'Inquiry';
     return [
-      clean(label, 30),
+      label,
       clean(data.get('Name'), 32).split(' ')[0],
       subjectDate(clean(data.get('Event Date'), 32)),
-      clean(data.get('Venue or City'), 60)
+      weddingPage ? clean(data.get('Venue or City'), 60) : ''
     ].filter(Boolean).join(' · ');
   }
 
@@ -156,8 +158,8 @@
     // Optional marketing information must never prevent a submission.
   }
 
-  function addInquiryDetails(form, data) {
-    data.set('subject', inquirySubject(form, data));
+  function addInquiryDetails(data) {
+    data.set('subject', inquirySubject(data));
     if (!visit) return;
     data.set('First source', clean(visit.first, 200));
     data.set('Latest source', clean(visit.latest, 200));
@@ -179,7 +181,7 @@
       if (formData.get('_gotcha')) return;
 
       try {
-        addInquiryDetails(form, formData);
+        addInquiryDetails(formData);
       } catch (error) {
         // Submit the original form even if optional email formatting is unavailable.
       }
