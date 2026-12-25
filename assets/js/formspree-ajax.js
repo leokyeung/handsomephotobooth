@@ -85,12 +85,16 @@
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      var formData = new FormData(form);
+      // Formspree can silently accept spam. Stop here before sending or counting a lead.
+      if (formData.get('_gotcha')) return;
+
       clearStatus(status);
       setSubmitting(submitButton, true);
 
       fetch(form.action, {
         method: form.method || 'POST',
-        body: new FormData(form),
+        body: formData,
         headers: {
           Accept: 'application/json'
         }

@@ -15,7 +15,7 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
     'san-leandro-photo-booth-rental.html',
     'pleasanton-photo-booth-rental.html',
   ]) {
-    for (const result of ['success', 'failure', 'network-failure', 'analytics-failure']) {
+    for (const result of ['success', 'failure', 'network-failure', 'analytics-failure', 'honeypot']) {
       const pagePath = file === 'index.html' ? '/' : '/' + file;
       const dom = new JSDOM(fs.readFileSync(path.join(root, file), 'utf8'), { url: 'https://handsomephotobooth.com' + pagePath, runScripts: 'outside-only', pretendToBeVisual: true });
       const w = dom.window;
@@ -25,6 +25,7 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
         calls++;
         assert.equal(url, 'https://formspree.io/f/mgeqkkny');
         assert.equal(options.method.toUpperCase(), 'POST');
+        assert.equal(options.body.get('_gotcha'), '');
         assert.equal(options.body.get('Email'), 'test@example.invalid');
         if (result === 'network-failure') throw new Error('Offline');
         return { ok: result !== 'failure', status: result === 'failure' ? 422 : 200, json: async () => result === 'failure' ? { errors: [{ message: 'Rejected' }] } : { ok: true } };
@@ -38,7 +39,23 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
       w.eval(script);
       const form = w.document.querySelector('[data-ajax-form]');
       form.querySelector('[name="Email"]').value = 'test@example.invalid';
-      form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+      const trap = form.elements.namedItem('_gotcha');
+      assert.equal(w.getComputedStyle(trap).display, 'none');
+      assert.equal(trap.tabIndex, -1);
+      assert.equal(trap.required, false);
+      if (result === 'honeypot') trap.value = 'automated entry';
+      const submit = new w.Event('submit', { bubbles: true, cancelable: true });
+      form.dispatchEvent(submit);
+      assert.equal(submit.defaultPrevented, true);
+      if (result === 'honeypot') {
+        await tick();
+        assert.equal(calls, 0);
+        assert.equal(events.length, 0);
+        assert.equal(form.querySelector('[type="submit"]').disabled, false);
+        console.log(`PASS: ${file} ${result}`);
+        dom.window.close();
+        continue;
+      }
       assert.equal(form.querySelector('[type="submit"]').disabled, true);
       await tick(); await tick();
       const status = w.document.querySelector('[data-form-status]');
