@@ -95,17 +95,23 @@
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
-  function inquirySubject(data) {
-    // Keep the customer's description intact. A city or campaign alone can't tell us the event.
-    var weddingPage = data.get('Event Type') === 'Wedding';
-    var details = clean(data.get('Event Type & Location'), 80);
-    var label = weddingPage ? '💍 Wedding' : details || 'Inquiry';
-    return [
-      label,
+  function setInquirySubject(data, weddingPage) {
+    // Keep the original Formspree field name on every page, including native submissions.
+    var field = 'Event Type & Location';
+    var details = (data.get(field) || '').trim();
+    var venue = '';
+    if (weddingPage) {
+      venue = details.replace(/^wedding\s+(?:in|at)\s+/i, '');
+      if (!/\bwedding\b/i.test(details)) {
+        data.set(field, details ? 'Wedding in ' + details : 'Wedding');
+      }
+    }
+    data.set('subject', [
+      weddingPage ? '💍 Wedding' : clean(details, 80) || 'Inquiry',
       clean(data.get('Name'), 32).split(' ')[0],
       subjectDate(clean(data.get('Event Date'), 32)),
-      weddingPage ? clean(data.get('Venue or City'), 60) : ''
-    ].filter(Boolean).join(' · ');
+      clean(venue, 60)
+    ].filter(Boolean).join(' · '));
   }
 
   // Only copy known campaign fields. Never send raw URLs or click identifiers.
@@ -158,8 +164,7 @@
     // Optional marketing information must never prevent a submission.
   }
 
-  function addInquiryDetails(data) {
-    data.set('subject', inquirySubject(data));
+  function addVisitDetails(data) {
     if (!visit) return;
     data.set('First source', clean(visit.first, 200));
     data.set('Latest source', clean(visit.latest, 200));
@@ -181,7 +186,8 @@
       if (formData.get('_gotcha')) return;
 
       try {
-        addInquiryDetails(formData);
+        setInquirySubject(formData, form.dataset.eventType === 'Wedding');
+        addVisitDetails(formData);
       } catch (error) {
         // Submit the original form even if optional email formatting is unavailable.
       }

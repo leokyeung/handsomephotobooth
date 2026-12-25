@@ -2840,6 +2840,7 @@
                 method="POST"
                 class="inquiry-grid"
                 data-ajax-form
+                data-event-type="Wedding"
                 data-success-title="Thank you!"
                 data-success-message="We received your wedding inquiry and will reply within 12 hours."
               >
@@ -2856,8 +2857,7 @@
                   <option class="blackText" value="Yelp">Yelp</option>
                   <option class="blackText" value="Referral">Referral</option>
                 </select>
-                <input type="hidden" name="Event Type" value="Wedding" />
-                <input type="text" name="Venue or City" aria-label="Wedding venue or city" placeholder="Wedding venue or city*" required />
+                <input type="text" name="Event Type &amp; Location" aria-label="Wedding venue or city" placeholder="Wedding venue or city*" required />
                 <input type="text" class="inquiry-half" name="Event Date" placeholder="Wedding date*" required />
                 <select class="inquiry-half" name="Number of Guest" required>
                   <option value="" selected disabled hidden>Number of Guests?*</option>
@@ -3033,7 +3033,7 @@
 
     </script>
     <script src="./assets/js/fslightbox.js"></script>
-    <script src="./assets/js/formspree-ajax.js?v=20261225c"></script>
+    <script src="./assets/js/formspree-ajax.js?v=20261225d"></script>
     <script src="./assets/js/availability.js?v=20261124-blocked"></script>
   </body>
 </html>

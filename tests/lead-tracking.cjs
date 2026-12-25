@@ -88,22 +88,16 @@ function visit(path, previous, referrer) {
       const form = w.document.querySelector('[data-ajax-form]');
       const field = name => form.elements.namedItem(name);
       const wedding = file === 'bay-area-wedding-photo-booth.html';
-      const type = field('Event Type');
       const combined = field('Event Type & Location');
-      const details = result === 'success' ? 'Pleasanton' : 'Birthday Party in Pleasanton';
-      if (wedding) {
-        assert.equal(combined, null);
-        assert.equal(type.type, 'hidden');
-        assert.equal(type.value, 'Wedding');
-        assert.equal(field('Venue or City').required, true);
-        field('Venue or City').value = 'Pleasanton';
-      } else {
-        assert.equal(type, null);
-        assert.equal(field('Venue or City'), null);
-        assert.equal(combined.type, 'text');
-        assert.equal(combined.validity.valueMissing, true);
-        combined.value = details;
-      }
+      const fieldNames = ['Submitted From', '_gotcha', 'Name', 'Email', 'Source', 'Event Type & Location',
+        'Event Date', 'Number of Guest', 'Info'];
+      assert.deepEqual([...new w.FormData(form).keys()].sort(), fieldNames.sort());
+      assert.equal(combined.type, 'text');
+      assert.equal(combined.validity.valueMissing, true);
+      const details = wedding
+        ? (result === 'analytics-failure' ? 'Wedding in Pleasanton' : 'Pleasanton')
+        : (result === 'success' ? 'Pleasanton' : 'Birthday Party in Pleasanton');
+      combined.value = details;
       field('Name').value = 'Jessica Wong';
       field('Event Date').value = field('Event Date').type === 'date' ? '2027-06-12' : '6/12/2027';
       field('Source').value = 'Referral';
@@ -129,9 +123,9 @@ function visit(path, previous, referrer) {
       await tick(); await tick();
       const status = w.document.querySelector('[data-form-status]');
       assert.equal(calls, 1);
-      assert.equal(payload.get('Event Type'), wedding ? 'Wedding' : null);
-      assert.equal(payload.get('Venue or City'), wedding ? 'Pleasanton' : null);
-      assert.equal(payload.get('Event Type & Location'), wedding ? null : details);
+      assert.equal(payload.has('Event Type'), false);
+      assert.equal(payload.has('Venue or City'), false);
+      assert.deepEqual(payload.getAll('Event Type & Location'), [wedding ? 'Wedding in Pleasanton' : details]);
       assert.equal(payload.get('subject'), wedding
         ? '💍 Wedding · Jessica · Jun 12, 2027 · Pleasanton'
         : details + ' · Jessica · Jun 12, 2027');
