@@ -2155,12 +2155,18 @@ connect-src 'self'
                     <option class="blackText" value="Yelp">Yelp</option>
                     <option class="blackText" value="Referral">Referral</option>
                   </select>
-                  <input
-                    type="text"
-                    placeholder="Event Type & Location*"
-                    name="Event Type & Location"
-                    required
-                  />
+                  <select name="Event Type" aria-label="Event type" required>
+                    <option value="" selected disabled hidden>Event Type*</option>
+                    <option class="blackText" value="Wedding">💍 Wedding</option>
+                    <option class="blackText" value="Corporate Event">🏢 Corporate Event</option>
+                    <option class="blackText" value="Birthday Party">🎂 Birthday Party</option>
+                    <option class="blackText" value="Graduation">🎓 Graduation</option>
+                    <option class="blackText" value="Holiday Party">🎄 Holiday Party</option>
+                    <option class="blackText" value="Baby Shower">🍼 Baby Shower</option>
+                    <option class="blackText" value="Engagement Party">💕 Engagement Party</option>
+                    <option class="blackText" value="Other">🎉 Other</option>
+                  </select>
+                  <input type="text" name="Venue or City" aria-label="Venue or city" placeholder="Venue or City*" required />
                   <input
                     type="text"
                     placeholder="Event Date*"
@@ -2294,7 +2300,7 @@ connect-src 'self'
     </script>
     <script src="./assets/js/navigation.js"></script>
     <script src="./assets/js/script.js?v=20261111-nav-labels"></script>
-    <script src="./assets/js/formspree-ajax.js?v=20261225"></script>
+    <script src="./assets/js/formspree-ajax.js?v=20261225b"></script>
     <script src="./assets/js/availability.js?v=20261124-blocked"></script>
     <script>
       document.addEventListener('click', function (e) {

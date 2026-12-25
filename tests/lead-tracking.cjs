@@ -7,7 +7,48 @@ const root = path.join(__dirname, '..');
 const script = fs.readFileSync(path.join(root, 'assets/js/formspree-ajax.js'), 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
+// Simulate navigation within a tab without making any external requests.
+function visit(path, previous, referrer) {
+  const html = fs.readFileSync(root + '/index.html', 'utf8');
+  const dom = new JSDOM(html, {
+    url: 'https://handsomephotobooth.com' + path, referrer, runScripts: 'outside-only'
+  });
+  const w = dom.window;
+  if (previous === 'blocked') {
+    Object.defineProperty(w, 'sessionStorage', { get() { throw new Error('Storage disabled'); } });
+  } else if (previous) w.sessionStorage.setItem('inquiryVisit', previous);
+  let data;
+  w.fetch = (url, options) => {
+    data = options.body;
+    return new Promise(() => {});
+  };
+  w.eval(script);
+  const form = w.document.querySelector('[data-ajax-form]');
+  form.elements.namedItem('Event Type').value = 'Corporate Event';
+  form.elements.namedItem('Event Date').value = 'Flexible';
+  form.elements.namedItem('Venue or City').value = 'Oakland {{Email}}';
+  form.dispatchEvent(new w.Event('submit', { cancelable: true }));
+  assert.equal(data.get('subject'), '🏢 Corporate Event · Flexible · Oakland Email');
+  const stored = previous !== 'blocked' && w.sessionStorage.getItem('inquiryVisit');
+  w.close();
+  return { stored, data };
+}
+
 (async () => {
+  const first = visit('/?utm_source=google&utm_medium=cpc&utm_campaign=spring&gclid=private-id');
+  assert.doesNotMatch(first.stored, /private-id/);
+  const next = visit('/alameda-photo-booth-rental.html', first.stored, 'https://handsomephotobooth.com/');
+  assert.equal(next.data.get('Latest source'), 'Google Ads');
+  assert.equal(next.data.get('Landing page'), '/');
+  assert.equal(next.data.get('Campaign'), 'spring');
+  const referred = visit('/', next.stored, 'https://www.instagram.com/example');
+  assert.equal(referred.data.get('First source'), 'Google Ads');
+  assert.equal(referred.data.get('Latest source'), 'www.instagram.com');
+  assert.equal(referred.data.has('Campaign'), false);
+  const expired = JSON.stringify({ ...JSON.parse(first.stored), time: 0 });
+  assert.equal(visit('/', expired).data.get('First source'), 'Direct / unknown');
+  assert.equal(visit('/?utm_source=yelp', 'blocked').data.get('Latest source'), 'yelp');
+
   for (const file of [
     'index.html',
     'bay-area-wedding-photo-booth.html',
@@ -17,12 +58,20 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
   ]) {
     for (const result of ['success', 'failure', 'network-failure', 'analytics-failure', 'honeypot']) {
       const pagePath = file === 'index.html' ? '/' : '/' + file;
-      const dom = new JSDOM(fs.readFileSync(path.join(root, file), 'utf8'), { url: 'https://handsomephotobooth.com' + pagePath, runScripts: 'outside-only', pretendToBeVisual: true });
+      const paid = result === 'success';
+      const query = paid ? '?gclid=private-click&utm_campaign=weddings&utm_term=photo+booth&device=m&unknown=private-value' : '';
+      const dom = new JSDOM(fs.readFileSync(path.join(root, file), 'utf8'), {
+        url: 'https://handsomephotobooth.com' + pagePath + query,
+        referrer: 'https://www.google.com/search?q=private-search',
+        runScripts: 'outside-only', pretendToBeVisual: true
+      });
       const w = dom.window;
       const events = [];
       let calls = 0;
+      let payload;
       w.fetch = async (url, options) => {
         calls++;
+        payload = options.body;
         assert.equal(url, 'https://formspree.io/f/mgeqkkny');
         assert.equal(options.method.toUpperCase(), 'POST');
         assert.equal(options.body.get('_gotcha'), '');
@@ -38,6 +87,24 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
       w.setTimeout = fn => fn();
       w.eval(script);
       const form = w.document.querySelector('[data-ajax-form]');
+      const field = name => form.elements.namedItem(name);
+      const wedding = file === 'bay-area-wedding-photo-booth.html';
+      const type = field('Event Type');
+      assert.equal(field('Event Type & Location'), null);
+      assert.equal(field('Venue or City').required, true);
+      if (wedding) {
+        assert.equal(type.type, 'hidden');
+        assert.equal(type.value, 'Wedding');
+      } else {
+        assert.equal(type.validity.valueMissing, true);
+        assert.deepEqual(Array.from(type.options, option => option.value),
+          ['', 'Wedding', 'Corporate Event', 'Birthday Party', 'Graduation', 'Holiday Party', 'Baby Shower', 'Engagement Party', 'Other']);
+        type.value = 'Birthday Party';
+      }
+      field('Name').value = 'Jessica Wong';
+      field('Venue or City').value = 'Pleasanton';
+      field('Event Date').value = field('Event Date').type === 'date' ? '2027-06-12' : '6/12/2027';
+      field('Source').value = 'Referral';
       form.querySelector('[name="Email"]').value = 'test@example.invalid';
       const trap = form.elements.namedItem('_gotcha');
       assert.equal(w.getComputedStyle(trap).display, 'none');
@@ -60,6 +127,16 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
       await tick(); await tick();
       const status = w.document.querySelector('[data-form-status]');
       assert.equal(calls, 1);
+      assert.equal(payload.get('Event Type'), wedding ? 'Wedding' : 'Birthday Party');
+      assert.equal(payload.get('Venue or City'), 'Pleasanton');
+      assert.equal(payload.get('subject'), (wedding ? '💍 Wedding' : '🎂 Birthday Party') + ' · Jessica · Jun 12, 2027 · Pleasanton');
+      assert.equal(payload.get('Source'), 'Referral');
+      assert.equal(payload.get('Latest source'), paid ? 'Google Ads' : 'www.google.com');
+      assert.equal(payload.get('Landing page'), pagePath);
+      assert.equal(payload.get('Campaign'), paid ? 'weddings' : null);
+      assert.equal(payload.get('Tagged term'), paid ? 'photo booth' : null);
+      assert.equal(payload.get('Device'), paid ? 'm' : null);
+      assert.doesNotMatch(JSON.stringify([...payload]), /private-/);
       assert.equal(form.querySelector('[type="submit"]').disabled, false);
       if (result === 'failure' || result === 'network-failure') {
         assert.equal(form.hidden, false);

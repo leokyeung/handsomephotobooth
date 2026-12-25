@@ -31,6 +31,14 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
           };
         }, result);
         const form = page.locator('[data-ajax-form]');
+        const type = form.locator('[name="Event Type"]');
+        if (path === '/bay-area-wedding-photo-booth.html') {
+          assert.equal(await type.isVisible(), false);
+          assert.equal(await type.inputValue(), 'Wedding');
+        } else {
+          assert.equal(await type.evaluate(el => el.validity.valueMissing), true);
+          await type.selectOption('Corporate Event');
+        }
         await form.locator('[name="Name"]').fill('SEO verification');
         await form.locator('[name="Email"]').fill('test@example.invalid');
         await form.locator('[name="Source"]').selectOption('Google');
