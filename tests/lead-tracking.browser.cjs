@@ -37,6 +37,15 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
         if (result === 'success') {
           for (const width of [390, 1440]) {
             await page.setViewportSize({ width, height: 900 });
+            const dropdowns = await form.evaluate(el => {
+              const input = getComputedStyle(el.elements.namedItem('Email'));
+              return Array.from(el.querySelectorAll('select'), select => {
+                const style = getComputedStyle(select);
+                return style.appearance === 'none' && style.paddingLeft === input.paddingLeft &&
+                  style.backgroundImage.includes('url(');
+              });
+            });
+            assert.deepEqual(dropdowns, [true, true], path + ' dropdowns at ' + width + 'px');
             // Measure both fields in one frame while the page reflows after resize.
             const [date, guests] = await form.evaluate(el =>
               ['Event Date', 'Number of Guest'].map(name => el.elements.namedItem(name).getBoundingClientRect().toJSON())
