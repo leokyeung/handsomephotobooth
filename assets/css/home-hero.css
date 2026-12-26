@@ -1,0 +1,271 @@
+/* Only the home page loads this sheet. Keep the existing fixed header and menu. */
+.home-page {
+    --champagne: #ffdcbd;
+    --ivory: #fffbf5;
+    --hero-serif: "Playfair Display", Georgia, serif;
+    --hero-gutter: 6.15vw;
+}
+
+.home-page > header,
+.home-hero {
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--ivory);
+}
+
+.home-page > header { box-shadow: none; }
+.home-page > header::before { content: none; }
+.home-page > header:is(.scroll, .open) { background: rgb(0 0 0 / 94%); }
+.home-page .nav-container { padding: clamp(14px, 1.45vw, 24px) 0; }
+.home-page .nav-container .container { padding-inline: var(--hero-gutter); }
+.home-page .logo { margin: 0; width: clamp(144px, 13.75vw, 220px); }
+.home-page .nav-link::after { content: none; }
+.home-page .nav-list li:hover { color: var(--champagne); }
+
+.home-page .nav-contact {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .78em 1.65em;
+    border: 1px solid var(--champagne);
+    border-radius: 2em;
+    color: var(--champagne);
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
+}
+.home-page .nav-contact:hover,
+.home-page .nav-contact:focus-visible,
+.home-page .past-hero .nav-contact {
+    background-color: var(--champagne);
+    color: #000;
+}
+
+@media (min-width: 993px) {
+    .home-page > header nav { gap: clamp(32px, 4.1vw, 74px); }
+    .home-page .nav-list {
+        justify-content: flex-end;
+        gap: inherit;
+        font-size: clamp(1rem, 1.18vw, 1.25rem);
+    }
+}
+@media (max-width: 992px) {
+    .home-page > header nav { gap: 8px; }
+    .home-page .nav-contact { margin-left: auto; padding: .65em 1em; font-size: .875rem; }
+    .home-page .nav-list { background: rgb(0 0 0 / 94%); transition: none; }
+    .home-page .hamburger { order: 1; flex: 0 0 44px; height: 44px; margin: 0 -8px 0 0; }
+    .home-page .hamburger span { width: 28px; height: 2px; left: 8px; }
+    .home-page .hamburger span:nth-child(1) { display: none; }
+    .home-page .hamburger span:nth-child(2),
+    .home-page .hamburger span:nth-child(3) { top: 16px; }
+    .home-page .hamburger span:nth-child(4) { top: 26px; }
+    .home-page header.open .hamburger span { top: 21px; }
+}
+
+.home-hero {
+    isolation: isolate;
+    overflow: hidden;
+    background: #000;
+    padding: max(9.3vw, 110px) var(--hero-gutter) 2.9em;
+    font-size: clamp(13px, 1.1111vw, 21px);
+}
+
+/* Fit the full horizontal frame. Fade before the badges in the source clips. */
+.hero-film {
+    position: absolute;
+    z-index: -1;
+    top: max(6.5vw, 72px);
+    right: 0;
+    width: 88.89%;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(transparent, black 12%, black 54%, transparent 80%);
+    mask-image: linear-gradient(transparent, black 12%, black 54%, transparent 80%);
+}
+.hero-film img, .hero-film video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+.hero-film::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, black, rgb(0 0 0 / 94%) 10%, rgb(0 0 0 / 66%) 30%, transparent 50%),
+        linear-gradient(rgb(0 0 0 / 45%), transparent 18%, transparent 48%, rgb(0 0 0 / 50%) 80%);
+}
+
+.hero-copy h1 {
+    margin: 0 0 .22em -.035em;
+    font: 400 5.625em/.99 var(--hero-serif);
+    text-transform: none;
+    letter-spacing: -.046em;
+    text-shadow: none;
+    color: inherit;
+}
+.hero-copy h1 span, .hero-copy h1 em { display: block; }
+.hero-copy h1 em { font-style: italic; color: var(--champagne); }
+.hero-copy p {
+    color: var(--ivory);
+    max-width: 20.5em;
+    font-size: 1.35em;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+}
+.hero-benefits, .hero-actions, .hero-book, .hero-caption, .hero-honors {
+    display: flex;
+    align-items: center;
+}
+.hero-benefits {
+    flex-wrap: wrap;
+    margin-top: 1.15em;
+    color: var(--champagne);
+    font-size: 1.08em;
+    font-weight: 700;
+    letter-spacing: -.012em;
+}
+.hero-benefits li + li::before {
+    content: "";
+    display: inline-block;
+    width: .22em;
+    height: .22em;
+    margin: 0 .68em;
+    border-radius: 50%;
+    vertical-align: middle;
+    background: currentColor;
+}
+
+.hero-actions {
+    gap: 2.2em;
+    margin-top: 1.85em;
+    font-size: 1.125em;
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+.hero-book {
+    justify-content: center;
+    gap: 1.3em;
+    min-height: 44px;
+    padding: 1em 1.55em;
+    border-radius: 3em;
+    background: var(--champagne);
+    color: #1a111a;
+}
+.hero-book svg { width: 1.15em; }
+.hero-book:hover { background: white; }
+.hero-actions a[href="#pricing"] {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: .45em;
+    text-decoration-thickness: 1px;
+}
+.hero-actions a[href="#pricing"]:hover { color: var(--champagne); }
+
+.hero-caption {
+    position: absolute;
+    right: var(--hero-gutter);
+    bottom: 8.1em;
+    min-height: 46px;
+    gap: .65em;
+    text-shadow: 0 1px 5px #000;
+}
+.home-hero [hidden] { display: none; }
+.home-page :is(.home-hero, header) :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.home-page :is(#contact, #pricing, #faq) { scroll-margin-top: 100px; }
+
+.hero-honors {
+    margin: 2.15em auto 0;
+    justify-content: center;
+    gap: 1.25em;
+    color: #e2bd89;
+    text-align: center;
+}
+.hero-honors svg { height: 5.1em; width: 2.42em; fill: currentColor; }
+.hero-honors svg:last-child { transform: scaleX(-1); }
+.hero-honors strong {
+    display: block;
+    font-size: .85em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+}
+.hero-honors em {
+    display: block;
+    font: italic 1.84em/1.5 var(--hero-serif);
+    letter-spacing: -.025em;
+    color: var(--ivory);
+}
+.hero-honors span {
+    font-size: .92em;
+    letter-spacing: .07em;
+    word-spacing: .2em;
+    color: #ecdfd0;
+}
+
+@media (min-width: 681px) and (max-width: 992px) {
+    .home-page { --hero-gutter: 4vw; }
+    .home-hero { padding-top: 96px; }
+    .hero-copy h1 { font-size: 7vw; }
+    .hero-copy p { font-size: 16px; max-width: 46vw; }
+    .hero-film { width: 94%; top: 72px; }
+    .hero-caption { bottom: 10em; font-size: 12px; gap: .4em; }
+    .hero-benefits { font-size: 13px; }
+    .hero-actions { gap: 1.4em; }
+}
+
+@media (max-width: 680px) {
+    .home-page { --hero-gutter: 5vw; }
+    .home-hero {
+        --scene: min(100vw, 520px);
+        padding: calc(var(--scene) * .99) 4vw 2.75em;
+        text-align: center;
+        font-size: clamp(14px, 4.1vw, 19px);
+    }
+    /* Keep the printed venue tag under the header. The live label follows the clip. */
+    .hero-film {
+        top: calc(74px - 41vw);
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        -webkit-mask-image: linear-gradient(transparent 23.2%, black 29%, black 50%, transparent 78%);
+        mask-image: linear-gradient(transparent 23.2%, black 29%, black 50%, transparent 78%);
+    }
+    .hero-film::after {
+        background: linear-gradient(transparent 46%, rgb(0 0 0 / 65%) 64%, black 78%);
+    }
+    .hero-copy h1 { margin: 0 0 .37em; font-size: min(10.55vw, 55px); line-height: 1.2; }
+    .hero-copy h1 span { font-size: 1.39em; line-height: 1.08; }
+    .hero-copy h1 em { display: inline; }
+    .hero-copy p { margin: 0 auto; font-size: 1.015em; max-width: 21em; }
+    .hero-benefits { justify-content: center; margin-top: 1em; font-size: .83em; }
+    .hero-actions { justify-content: center; gap: 7.5vw; font-size: .94em; margin-top: 1.6em; }
+    .hero-book { gap: .95em; padding: 1em 1.27em; }
+    .hero-caption {
+        inset: calc(var(--scene) * .915 - 22px) 5vw auto;
+        min-height: 44px;
+        justify-content: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .hero-caption svg { width: 14px; height: 16px; }
+    .hero-honors { margin-top: 3.18em; gap: .66em; }
+    .hero-honors svg { height: 4.35em; width: 2.07em; }
+    .hero-honors strong { font-size: .75em; }
+    .hero-honors em { font-size: 1.54em; }
+    .hero-honors span { font-size: .81em; }
+}
+@media (max-width: 359px) {
+    .hero-benefits { font-size: .79em; }
+    .hero-benefits li + li::before { margin-inline: .45em; }
+    .hero-copy h1 { font-size: 10.1vw; }
+    .hero-actions { gap: 4vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .home-page > header, .home-page .nav-list, .home-page .nav-contact { transition: none; }
+}
