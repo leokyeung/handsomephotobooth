@@ -37,7 +37,7 @@
     <meta name="author" content="Handsome Photobooth" />
     <meta name="geo.region" content="US-CA" />
     <meta name="geo.placename" content="San Francisco Bay Area" />
-    <meta name="theme-color" content="#ff6b6b" />
+    <meta name="theme-color" content="#000000" />
 
     <!-- Content Security Policy -->
     <meta
@@ -134,7 +134,7 @@ connect-src 'self'
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Playfair+Display:ital@0;1&amp;family=Poppins:wght@300;400;600;700&amp;display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">
@@ -417,9 +417,10 @@ connect-src 'self'
     />
   <link rel="stylesheet" href="./assets/css/seo-guides.css?v=20261225-pairs" />
   <link rel="stylesheet" href="./assets/css/inquiry-select.css?v=20261225-narrow" />
+  <link rel="stylesheet" href="./assets/css/home-hero.css?v=20261226-gold" />
   </head>
 
-  <body>
+  <body class="home-page">
     <!-- Navigation Bar -->
     <header role="banner">
       <div class="nav-container">
@@ -437,52 +438,44 @@ connect-src 'self'
                 height="50"
               />
             </a>
-            <a
-              href="#contact"
-              class="btn_top"
-              aria-label="Contact us for booking"
-              >Contact Us</a
-            >
-
-            <ul class="nav-list" role="menubar">
-              <li role="none">
-                <a href="#pricing" class="nav-link" role="menuitem"
-                  >Packages</a
-                >
-              </li>
-              <li role="none">
-                <a
-                  href="./bay-area-wedding-photo-booth.html"
-                  class="nav-link"
-                  role="menuitem"
-                  >Weddings</a
-                >
-              </li>
-              <li role="none">
-                <a href="#faq" class="nav-link" role="menuitem">FAQ</a>
-              </li>
-              <li role="none">
-                <a href="./blog/blog.html" class="nav-link" role="menuitem"
-                  >Blog</a
-                >
-              </li>
-              <li role="none">
-                <a href="#contact" class="nav-link" role="menuitem"
-                  >Contact Us</a
-                >
-              </li>
-            </ul>
-
             <button
               class="hamburger"
               aria-label="Toggle mobile menu"
               aria-expanded="false"
+              aria-controls="home-links"
             >
               <span aria-hidden="true"></span>
               <span aria-hidden="true"></span>
               <span aria-hidden="true"></span>
               <span aria-hidden="true"></span>
             </button>
+            <ul class="nav-list" id="home-links">
+              <li>
+                <a href="#pricing" class="nav-link"
+                  >Packages</a
+                >
+              </li>
+              <li>
+                <a
+                  href="./bay-area-wedding-photo-booth.html"
+                  class="nav-link"
+                  >Weddings</a
+                >
+              </li>
+              <li>
+                <a href="#faq" class="nav-link">FAQ</a>
+              </li>
+              <li>
+                <a href="./blog/blog.html" class="nav-link"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="nav-link"
+                  >Contact Us <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 9h19M13 2l7 7-7 7"/></svg></a
+                >
+              </li>
+            </ul>
           </nav>
         </div>
       </div>
@@ -491,42 +484,83 @@ connect-src 'self'
 
     <main>
       <!-- Hero Section -->
-      <section class="hero-section" id="home">
-        <picture>
-          <source media="(max-width: 680px)" srcset="./assets/images/hero-poster-mobile.jpg" />
-          <img class="back-video" src="./assets/images/hero-poster.jpg" alt="Bride and bridesmaids laughing in a Handsome Photobooth open-air photo booth at Casa Real at Ruby Hill Winery" width="1280" height="720" fetchpriority="high" />
-        </picture>
-        <video
-          data-hero-video
-          data-desktop-src="./assets/videos/light.mp4?v=20261108"
-          data-mobile-src="./assets/videos/mobile.mp4?v=20261109b"
-          hidden
-          autoplay
-          loop
-          muted
-          playsinline
-          class="back-video"
-        ></video>
-        <script async src="./assets/js/hero-video.js?v=ios-diag-2"></script>
+      <section class="home-hero" id="home" aria-labelledby="hero-heading">
+        <div class="hero-film">
+          <picture>
+            <source media="(max-width: 680px)" srcset="./assets/images/hero-poster-mobile.jpg" />
+            <img src="./assets/images/hero-poster.jpg" alt="Bride and bridesmaids laughing in a Handsome Photobooth open-air photo booth at Casa Real at Ruby Hill Winery" width="1280" height="720" fetchpriority="high" />
+          </picture>
+          <video
+            data-hero-video
+            data-desktop-src="./assets/videos/light.mp4?v=20261108"
+            data-mobile-src="./assets/videos/mobile.mp4?v=20261109b"
+            aria-hidden="true"
+            hidden
+            loop
+            muted
+            playsinline
+          ></video>
+        </div>
 
-        <div class="container">
-          <div class="hero-content">
-            <h1>
-              <span class="hero-title-main">Bay Area Photo Booth Rental</span>
-              <span class="hero-title-location hero-audience-stack">
-                <span class="hero-audience-line">Weddings</span>
-                <span class="hero-audience-line">Corporate Events</span>
-                <span class="hero-audience-line">Parties</span>
-              </span>
-            </h1>
-            <p
-              class="hero-subtitle"
-              style="font-weight: bold"
-              id="typing-text"
-            ></p>
-            <!-- <a href="#contact" class="btn">Learn More</a> -->
+        <div class="hero-copy">
+          <h1 id="hero-heading"><span>Bay Area</span> Photo Booth <em>Rental</em></h1>
+          <p>Premium photo booth rentals for weddings, corporate events and private parties across the San Francisco Bay Area.</p>
+          <ul class="hero-benefits">
+            <li>Studio-quality photos</li>
+            <li>Unlimited prints</li>
+            <li>70+ props</li>
+          </ul>
+          <div class="hero-actions">
+            <a href="#contact" class="hero-book">Check Availability <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 9h19M13 2l7 7-7 7"/></svg></a>
+            <a href="#pricing">View Packages</a>
           </div>
         </div>
+
+        <div class="hero-controls">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M16 8c0 4-5 9-7 11C7 17 2 12 2 8a7 7 0 1 1 14 0Z"/>
+            <circle cx="9" cy="8" r="2.4"/>
+          </svg>
+          <span data-hero-venue>Casa Real at Ruby Hill Winery</span>
+          <button type="button" data-hero-toggle aria-label="Play event video" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="hero-play" d="M4 1l10 7-10 7Z"/>
+              <path class="hero-pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-honors">
+          <svg viewBox="-10 -40 38 80" aria-hidden="true">
+            <defs>
+              <path id="laurel-leaf" d="M0 0Q-4-6 0-13Q3-5 0 0Z"/>
+              <g id="laurel-sprig">
+                <path d="M23 31C-2 16-7-7 9-29" fill="none" stroke="currentColor"/>
+                  <use href="#laurel-leaf" transform="translate(6 -24) rotate(23) scale(0.84)" />
+                  <use href="#laurel-leaf" transform="translate(2 -16) rotate(-14) scale(0.93)" />
+                  <use href="#laurel-leaf" transform="translate(0 -7) rotate(-35) scale(1)" />
+                  <use href="#laurel-leaf" transform="translate(0 2) rotate(-52) scale(1)" />
+                  <use href="#laurel-leaf" transform="translate(3.5 11) rotate(-67) scale(1)" />
+                  <use href="#laurel-leaf" transform="translate(10 20) rotate(-81) scale(1)" />
+                  <use href="#laurel-leaf" transform="translate(18 28) rotate(-96) scale(0.96)" />
+                  <use href="#laurel-leaf" transform="translate(1 -12) rotate(53) scale(0.86)" />
+                  <use href="#laurel-leaf" transform="translate(0 -3) rotate(39) scale(0.92)" />
+                  <use href="#laurel-leaf" transform="translate(2 6) rotate(25) scale(0.98)" />
+                  <use href="#laurel-leaf" transform="translate(7 16) rotate(8) scale(1)" />
+                  <use href="#laurel-leaf" transform="translate(14 24) rotate(-5) scale(1)" />
+                  <use href="#laurel-leaf" transform="translate(22 30) rotate(-19) scale(0.93)" />
+              </g>
+            </defs>
+            <use href="#laurel-sprig"/>
+          </svg>
+          <div>
+            <strong>The Knot</strong>
+            <em>Best of Weddings</em>
+            <span>2024 · 2025 · 2026</span>
+          </div>
+          <svg viewBox="-10 -40 38 80" aria-hidden="true"><use href="#laurel-sprig"/></svg>
+        </div>
+        <script async src="./assets/js/hero-video.js?v=20261226-gold"></script>
       </section>
       <!-- Hero Section End -->
 
@@ -2289,8 +2323,8 @@ connect-src 'self'
         live: true
       }).init();
     </script>
-    <script src="./assets/js/navigation.js"></script>
-    <script src="./assets/js/script.js?v=20261111-nav-labels"></script>
+    <script src="./assets/js/navigation.js?v=20261226-menu"></script>
+    <script src="./assets/js/script.js?v=20261226-static"></script>
     <script src="./assets/js/formspree-ajax.js?v=20261225e"></script>
     <script src="./assets/js/availability.js?v=20261124-blocked"></script>
     <script>

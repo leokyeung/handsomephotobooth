@@ -11,9 +11,16 @@
             }
         }
     });
-    const toggleMobileNav = () => {
-        header.classList.toggle("open")
-    };
-    hamburger.addEventListener("click", toggleMobileNav);
-    navList.addEventListener("click", toggleMobileNav);
+    function setMobileNav(open) {
+        header.classList.toggle("open", open);
+        hamburger.setAttribute("aria-expanded", String(open));
+    }
+    hamburger.addEventListener("click", () => setMobileNav(!header.classList.contains("open")));
+    navList.addEventListener("click", () => setMobileNav(false));
+    header.addEventListener("keydown", event => {
+        if (event.key === "Escape" && header.classList.contains("open")) {
+            setMobileNav(false);
+            hamburger.focus();
+        }
+    });
 })();

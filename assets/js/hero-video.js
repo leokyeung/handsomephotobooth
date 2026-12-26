@@ -29,7 +29,7 @@
             const bounds = video.getBoundingClientRect();
             const style = window.getComputedStyle(video);
             report.textContent = JSON.stringify({
-                revision: "ios-diag-2",
+                revision: "20261226-gold",
                 page: window.location.pathname,
                 playResults,
                 error: video.error ? { code: video.error.code, message: video.error.message } : null,
@@ -57,56 +57,112 @@
         window.setInterval(renderDiagnostics, 1000);
     }
 
-    const playVideo = () => {
-        if (connection?.saveData || !video.hasAttribute("src")) return;
+    // The wedding landing page uses the same player without venue text or controls.
+    const toggle = document.querySelector("[data-hero-toggle]");
+    const venue = document.querySelector("[data-hero-venue]");
+    // Both edits share the same cuts (117, 209 and 275 frames at 30 fps).
+    const venues = [
+        [0, "Casa Real at Ruby Hill Winery"],
+        [117 / 30, "Palm Event Center in the Vineyard"],
+        [209 / 30, "HL Peninsula Restaurant"],
+        [275 / 30, "Palm Event Center in the Vineyard"],
+    ];
+    function updateVenue() {
+        if (!venue) return;
+        const time = video.hidden ? 0 : video.currentTime;
+        let name = venues[0][1];
+        for (const [start, label] of venues) {
+            if (time >= start) name = label;
+        }
+        if (venue.textContent !== name) venue.textContent = name;
+    }
+
+    let wantsPlayback = !reducedMotion.matches && !connection?.saveData;
+    function updateButton() {
+        if (!toggle) return;
+        toggle.classList.toggle("playing", !video.paused);
+        toggle.setAttribute("aria-label", video.paused ? "Play event video" : "Pause event video");
+    }
+
+    function playVideo() {
+        if (!wantsPlayback || !video.hasAttribute("src")) return;
         recordPlayback({ result: "requested" });
         video.play().then(
             () => recordPlayback({ result: "playing" }),
-            error => recordPlayback({ result: "rejected", name: error.name, message: error.message })
-        );
-    };
-    const retryMobilePlayback = () => {
-        if (mobile.matches && video.paused && document.visibilityState === "visible") playVideo();
-    };
-
-    video.addEventListener("playing", () => {
-        video.hidden = false;
-    });
-    video.addEventListener("error", () => {
-        video.hidden = true;
-    });
-    video.addEventListener("canplay", retryMobilePlayback);
-    document.addEventListener("visibilitychange", retryMobilePlayback);
-    window.addEventListener("pageshow", retryMobilePlayback);
-    const updateVideo = () => {
-        if (connection?.saveData) {
-            video.hidden = true;
-            if (video.hasAttribute("src")) {
-                video.pause();
-                video.removeAttribute("src");
-                video.load();
+            error => {
+                recordPlayback({ result: "rejected", name: error.name, message: error.message });
+                updateButton();
             }
-            return;
-        }
+        );
+    }
+    function retryMobilePlayback() {
+        if (mobile.matches && video.paused && document.visibilityState === "visible") playVideo();
+    }
 
+    function updateVideo() {
         const source = mobile.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
         if (video.getAttribute("src") !== source) {
+            video.pause();
+            video.hidden = true;
+            if (toggle) toggle.hidden = false;
+            updateVenue();
+            if (!wantsPlayback) {
+                if (video.hasAttribute("src")) {
+                    video.removeAttribute("src");
+                    video.load();
+                }
+                return;
+            }
+            // Keep the responsive picture visible until the first frame plays.
+            video.muted = true;
+            video.playsInline = true;
             if (mobile.matches) {
                 video.poster = video.previousElementSibling.querySelector("source").srcset;
-                video.muted = true;
-                video.playsInline = true;
                 video.hidden = false;
             } else {
                 video.removeAttribute("poster");
-                video.hidden = true;
             }
             video.src = source;
             if (mobile.matches) video.load();
-            playVideo();
         }
-    };
+        playVideo();
+    }
 
+    video.addEventListener("playing", () => {
+        video.hidden = false;
+        updateVenue();
+        updateButton();
+    });
+    video.addEventListener("pause", updateButton);
+    video.addEventListener("play", updateButton);
+    if (venue) video.addEventListener("timeupdate", updateVenue);
+    video.addEventListener("error", () => {
+        video.hidden = true;
+        if (toggle) toggle.hidden = true;
+        updateVenue();
+    });
+    toggle?.addEventListener("click", () => {
+        wantsPlayback = video.paused;
+        if (wantsPlayback) updateVideo();
+        else video.pause();
+    });
+    function stopForPreference() {
+        if (!reducedMotion.matches && !connection?.saveData) return;
+        wantsPlayback = false;
+        video.pause();
+        if (connection?.saveData && video.hasAttribute("src")) {
+            video.hidden = true;
+            video.removeAttribute("src");
+            video.load();
+            updateVenue();
+        }
+    }
+
+    video.addEventListener("canplay", retryMobilePlayback);
+    document.addEventListener("visibilitychange", retryMobilePlayback);
+    window.addEventListener("pageshow", retryMobilePlayback);
     mobile.addEventListener("change", updateVideo);
-    connection?.addEventListener("change", updateVideo);
+    reducedMotion.addEventListener("change", stopForPreference);
+    connection?.addEventListener("change", stopForPreference);
     updateVideo();
 })();

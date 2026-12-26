@@ -108,6 +108,7 @@
     
     // Start typing effect when page loads
     window.addEventListener('load', () => {
+        if (!typingText) return;
         typingText.classList.add('typing-cursor');
         setTimeout(typeText, 1000); // Delay before starting typing
     });
