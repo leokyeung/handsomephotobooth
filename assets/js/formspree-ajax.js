@@ -83,6 +83,12 @@
     return String(value || '').replace(/[\x00-\x1f\x7f{}]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, limit);
   }
 
+  function subjectText(value, limit) {
+    // Remove emoji sequences before shortening or splitting a name. Keep ordinary digits and punctuation.
+    var emoji = /[#*0-9]\uFE0F?\u20E3|[\p{Extended_Pictographic}\p{Regional_Indicator}\p{Emoji_Modifier}][\uFE0E\uFE0F\u200D\u{E0020}-\u{E007F}]*/gu;
+    return clean(String(value || '').replace(emoji, ' '), limit);
+  }
+
   function subjectDate(value) {
     var iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
     var us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
@@ -107,10 +113,10 @@
       }
     }
     data.set('subject', [
-      weddingPage ? '💍 Wedding' : clean(details, 80) || 'Inquiry',
-      clean(data.get('Name'), 32).split(' ')[0],
-      subjectDate(clean(data.get('Event Date'), 32)),
-      clean(venue, 60)
+      weddingPage ? 'Wedding' : subjectText(details, 80) || 'Inquiry',
+      subjectText(data.get('Name'), 32).split(' ')[0],
+      subjectDate(subjectText(data.get('Event Date'), 32)),
+      subjectText(venue, 60)
     ].filter(Boolean).join(' · '));
   }
 
