@@ -36,3 +36,20 @@
     background: var(--inquiry-arrow) right center / 1rem 1rem no-repeat;
   }
 }
+
+/* Fit the complete referral question on narrow phones without shrinking the text. */
+@media (max-width: 359px) {
+  .city-landing .local-contact-section .container,
+  .city-landing .local-form-column {
+    padding-inline: 10px;
+  }
+
+  form.inquiry-grid[data-ajax-form] :is(input, select, textarea) {
+    padding-inline-start: 12px;
+  }
+
+  form.inquiry-grid[data-ajax-form] select {
+    padding-right: 28px;
+    background-position: right 8px center, center, center;
+  }
+}
