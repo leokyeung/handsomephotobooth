@@ -97,9 +97,10 @@ function visit(path, previous, referrer) {
       const details = wedding
         ? (result === 'analytics-failure' ? 'Wedding in Pleasanton' : 'Pleasanton')
         : (result === 'success' ? 'Pleasanton' : 'Birthday Party in Pleasanton');
-      combined.value = details;
-      field('Name').value = 'Jessica Wong';
-      field('Event Date').value = field('Event Date').type === 'date' ? '2027-06-12' : '6/12/2027';
+      const symbols = result === 'success' ? ' 💍👩🏽‍💻🇺🇸❤️1️⃣' : '';
+      combined.value = details + symbols;
+      field('Name').value = symbols.trim() + 'Jessica Wong';
+      field('Event Date').value = field('Event Date').type === 'date' ? '2027-06-12' : '6/12/2027' + symbols;
       field('Source').value = 'Referral';
       form.querySelector('[name="Email"]').value = 'test@example.invalid';
       const trap = form.elements.namedItem('_gotcha');
@@ -125,7 +126,8 @@ function visit(path, previous, referrer) {
       assert.equal(calls, 1);
       assert.equal(payload.has('Event Type'), false);
       assert.equal(payload.has('Venue or City'), false);
-      assert.deepEqual(payload.getAll('Event Type & Location'), [wedding ? 'Wedding in Pleasanton' : details]);
+      assert.deepEqual(payload.getAll('Event Type & Location'), [(wedding ? 'Wedding in Pleasanton' : details) + symbols]);
+      assert.equal(payload.get('Name'), symbols.trim() + 'Jessica Wong');
       assert.equal(payload.get('subject'), wedding
         ? 'Wedding · Jessica · Jun 12, 2027 · Pleasanton'
         : details + ' · Jessica · Jun 12, 2027');
