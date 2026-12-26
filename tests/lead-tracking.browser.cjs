@@ -35,13 +35,22 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
         assert.equal(await combined.evaluate(el => el.validity.valueMissing), true);
         assert.equal(await form.locator('input:visible, select:visible, textarea:visible').count(), 7);
         if (result === 'success') {
-          for (const width of [390, 1440]) {
+          await page.evaluate(() => document.fonts.ready);
+          for (const width of [320, 360, 390, 1440]) {
             await page.setViewportSize({ width, height: 900 });
+            // Let responsive padding finish transitioning before measuring the text area.
+            await form.evaluate(el => Promise.all(el.getAnimations({ subtree: true })
+              .filter(animation => animation instanceof CSSTransition)
+              .map(animation => animation.finished)));
             const dropdowns = await form.evaluate(el => {
               const input = getComputedStyle(el.elements.namedItem('Email'));
+              const context = document.createElement('canvas').getContext('2d');
               return Array.from(el.querySelectorAll('select'), select => {
                 const style = getComputedStyle(select);
-                return style.appearance === 'none' && style.paddingLeft === input.paddingLeft &&
+                context.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+                const textWidth = context.measureText(select.selectedOptions[0].text).width;
+                const available = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                return textWidth <= available && style.appearance === 'none' && style.paddingLeft === input.paddingLeft &&
                   style.backgroundImage.includes('url(');
               });
             });
@@ -50,7 +59,7 @@ const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:8765';
             const [date, guests] = await form.evaluate(el =>
               ['Event Date', 'Number of Guest'].map(name => el.elements.namedItem(name).getBoundingClientRect().toJSON())
             );
-            if (width === 390) {
+            if (width < 768) {
               assert.ok(guests.y >= date.y + date.height && Math.abs(date.x - guests.x) < 1);
             } else {
               assert.ok(guests.x >= date.x + date.width && Math.abs(date.y - guests.y) < 1);
