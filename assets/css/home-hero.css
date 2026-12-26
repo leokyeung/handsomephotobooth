@@ -21,28 +21,39 @@
 .home-page .nav-link::after { content: none; }
 .home-page .nav-list li:hover { color: var(--champagne); }
 
-.home-page .nav-link[href="#contact"] {
+.home-page .nav-contact {
     display: inline-flex;
     align-items: center;
-    gap: 1.25em;
+    min-height: 44px;
     padding: .78em 1.65em;
-    border: 1px solid;
+    border: 1px solid var(--champagne);
     border-radius: 2em;
+    color: var(--champagne);
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
 }
-.home-page .nav-link svg { width: 1.1em; transform: rotate(-45deg); }
+.home-page .nav-contact:hover,
+.home-page .nav-contact:focus-visible,
+.home-page .past-hero .nav-contact {
+    background-color: var(--champagne);
+    color: #000;
+}
 
 @media (min-width: 993px) {
+    .home-page > header nav { gap: clamp(32px, 4.1vw, 74px); }
     .home-page .nav-list {
         justify-content: flex-end;
-        gap: clamp(32px, 4.1vw, 74px);
+        gap: inherit;
         font-size: clamp(1rem, 1.18vw, 1.25rem);
     }
 }
 @media (max-width: 992px) {
+    .home-page > header nav { gap: 8px; }
+    .home-page .nav-contact { margin-left: auto; padding: .65em 1em; font-size: .875rem; }
     .home-page .nav-list { background: rgb(0 0 0 / 94%); transition: none; }
-    .home-page .hamburger { width: 44px; height: 44px; margin: 0 -8px 0 0; }
+    .home-page .hamburger { order: 1; flex: 0 0 44px; height: 44px; margin: 0 -8px 0 0; }
     .home-page .hamburger span { width: 28px; height: 2px; left: 8px; }
     .home-page .hamburger span:nth-child(1) { display: none; }
     .home-page .hamburger span:nth-child(2),
@@ -104,7 +115,7 @@
     letter-spacing: -.01em;
     text-wrap: balance;
 }
-.hero-benefits, .hero-actions, .hero-book, .hero-controls, .hero-honors {
+.hero-benefits, .hero-actions, .hero-book, .hero-caption, .hero-honors {
     display: flex;
     align-items: center;
 }
@@ -155,28 +166,15 @@
 }
 .hero-actions a[href="#pricing"]:hover { color: var(--champagne); }
 
-.hero-controls {
+.hero-caption {
     position: absolute;
     right: var(--hero-gutter);
     bottom: 8.1em;
+    min-height: 46px;
     gap: .65em;
     text-shadow: 0 1px 5px #000;
 }
-.hero-controls button {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    margin-left: 1em;
-    border: 1px solid rgb(255 255 255 / 70%);
-    border-radius: 50%;
-    background: rgb(0 0 0 / 30%);
-}
-.hero-controls button:hover { background: #000; }
-.home-hero [hidden],
-.hero-controls .hero-pause,
-.hero-controls .playing .hero-play { display: none; }
-.hero-controls .playing .hero-pause { display: block; }
+.home-hero [hidden] { display: none; }
 .home-page :is(.home-hero, header) :focus-visible { outline: 3px solid white; outline-offset: 4px; }
 .home-page :is(#contact, #pricing, #faq) { scroll-margin-top: 100px; }
 
@@ -215,7 +213,7 @@
     .hero-copy h1 { font-size: 7vw; }
     .hero-copy p { font-size: 16px; max-width: 46vw; }
     .hero-film { width: 94%; top: 72px; }
-    .hero-controls { bottom: 10em; font-size: 12px; gap: .4em; }
+    .hero-caption { bottom: 10em; font-size: 12px; gap: .4em; }
     .hero-benefits { font-size: 13px; }
     .hero-actions { gap: 1.4em; }
 }
@@ -246,8 +244,15 @@
     .hero-benefits { justify-content: center; margin-top: 1em; font-size: .83em; }
     .hero-actions { justify-content: center; gap: 7.5vw; font-size: .94em; margin-top: 1.6em; }
     .hero-book { gap: .95em; padding: 1em 1.27em; }
-    .hero-controls { inset: calc(var(--scene) * .915 - 22px) 5vw auto; font-size: .82em; }
-    .hero-controls button { margin-left: auto; width: 44px; height: 44px; }
+    .hero-caption {
+        inset: calc(var(--scene) * .915 - 22px) 5vw auto;
+        min-height: 44px;
+        justify-content: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .hero-caption svg { width: 14px; height: 16px; }
     .hero-honors { margin-top: 3.18em; gap: .66em; }
     .hero-honors svg { height: 4.35em; width: 2.07em; }
     .hero-honors strong { font-size: .75em; }
@@ -262,5 +267,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .home-page > header, .home-page .nav-list { transition: none; }
+    .home-page > header, .home-page .nav-list, .home-page .nav-contact { transition: none; }
 }

@@ -17,6 +17,14 @@
     }
     hamburger.addEventListener("click", () => setMobileNav(!header.classList.contains("open")));
     navList.addEventListener("click", () => setMobileNav(false));
+    header.querySelector(".nav-contact")?.addEventListener("click", () => setMobileNav(false));
+    const hero = document.querySelector(".home-hero");
+    if (hero) {
+        const observer = new IntersectionObserver(([entry]) => {
+            header.classList.toggle("past-hero", !entry.isIntersecting);
+        });
+        observer.observe(hero);
+    }
     header.addEventListener("keydown", event => {
         if (event.key === "Escape" && header.classList.contains("open")) {
             setMobileNav(false);

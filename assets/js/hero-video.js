@@ -29,7 +29,7 @@
             const bounds = video.getBoundingClientRect();
             const style = window.getComputedStyle(video);
             report.textContent = JSON.stringify({
-                revision: "20261226-gold",
+                revision: "20261226-venue",
                 page: window.location.pathname,
                 playResults,
                 error: video.error ? { code: video.error.code, message: video.error.message } : null,
@@ -57,8 +57,7 @@
         window.setInterval(renderDiagnostics, 1000);
     }
 
-    // The wedding landing page uses the same player without venue text or controls.
-    const toggle = document.querySelector("[data-hero-toggle]");
+    // The wedding landing page uses the same player without venue text.
     const venue = document.querySelector("[data-hero-venue]");
     // Both edits share the same cuts (117, 209 and 275 frames at 30 fps).
     const venues = [
@@ -74,25 +73,27 @@
         for (const [start, label] of venues) {
             if (time >= start) name = label;
         }
-        if (venue.textContent !== name) venue.textContent = name;
+        if (venue.textContent === name) return;
+        if (mobile.matches && !reducedMotion.matches && !video.hidden) {
+            const caption = venue.parentElement;
+            const previous = caption.cloneNode(true);
+            previous.setAttribute("aria-hidden", "true");
+            previous.querySelector("[data-hero-venue]").removeAttribute("data-hero-venue");
+            caption.after(previous);
+            previous.animate({ opacity: [1, 0] }, 180).onfinish = () => previous.remove();
+            caption.animate({ opacity: [0, 1] }, 180);
+        }
+        venue.textContent = name;
     }
 
     let wantsPlayback = !reducedMotion.matches && !connection?.saveData;
-    function updateButton() {
-        if (!toggle) return;
-        toggle.classList.toggle("playing", !video.paused);
-        toggle.setAttribute("aria-label", video.paused ? "Play event video" : "Pause event video");
-    }
 
     function playVideo() {
         if (!wantsPlayback || !video.hasAttribute("src")) return;
         recordPlayback({ result: "requested" });
         video.play().then(
             () => recordPlayback({ result: "playing" }),
-            error => {
-                recordPlayback({ result: "rejected", name: error.name, message: error.message });
-                updateButton();
-            }
+            error => recordPlayback({ result: "rejected", name: error.name, message: error.message })
         );
     }
     function retryMobilePlayback() {
@@ -104,7 +105,6 @@
         if (video.getAttribute("src") !== source) {
             video.pause();
             video.hidden = true;
-            if (toggle) toggle.hidden = false;
             updateVenue();
             if (!wantsPlayback) {
                 if (video.hasAttribute("src")) {
@@ -131,20 +131,11 @@
     video.addEventListener("playing", () => {
         video.hidden = false;
         updateVenue();
-        updateButton();
     });
-    video.addEventListener("pause", updateButton);
-    video.addEventListener("play", updateButton);
     if (venue) video.addEventListener("timeupdate", updateVenue);
     video.addEventListener("error", () => {
         video.hidden = true;
-        if (toggle) toggle.hidden = true;
         updateVenue();
-    });
-    toggle?.addEventListener("click", () => {
-        wantsPlayback = video.paused;
-        if (wantsPlayback) updateVideo();
-        else video.pause();
     });
     function stopForPreference() {
         if (!reducedMotion.matches && !connection?.saveData) return;
