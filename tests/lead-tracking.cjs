@@ -127,7 +127,7 @@ function visit(path, previous, referrer) {
       assert.equal(payload.has('Venue or City'), false);
       assert.deepEqual(payload.getAll('Event Type & Location'), [wedding ? 'Wedding in Pleasanton' : details]);
       assert.equal(payload.get('subject'), wedding
-        ? '💍 Wedding · Jessica · Jun 12, 2027 · Pleasanton'
+        ? 'Wedding · Jessica · Jun 12, 2027 · Pleasanton'
         : details + ' · Jessica · Jun 12, 2027');
       assert.equal(payload.get('Source'), 'Referral');
       assert.equal(payload.get('Latest source'), paid ? 'Google Ads' : 'www.google.com');

@@ -107,7 +107,7 @@
       }
     }
     data.set('subject', [
-      weddingPage ? '💍 Wedding' : clean(details, 80) || 'Inquiry',
+      weddingPage ? 'Wedding' : clean(details, 80) || 'Inquiry',
       clean(data.get('Name'), 32).split(' ')[0],
       subjectDate(clean(data.get('Event Date'), 32)),
       clean(venue, 60)
