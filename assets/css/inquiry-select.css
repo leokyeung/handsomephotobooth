@@ -1,0 +1,38 @@
+/* Keep native menus and keyboard controls. In forced colors, keep the native arrow too. */
+@media not (forced-colors: active) {
+  [data-ajax-form] select {
+    -webkit-appearance: none;
+    appearance: none;
+    --inquiry-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%2364758b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  /* Leave the left padding shared with the text inputs on each page. */
+  form.inquiry-grid[data-ajax-form] select {
+    padding-right: 2.75rem;
+    background-image: var(--inquiry-arrow);
+    background-position: right 1rem center, center, center;
+    background-size: 1rem 1rem, auto, auto;
+    background-repeat: no-repeat;
+  }
+
+  /* The homepage and wedding form use two background layers for their borders. */
+  :is(.contact-us-form, .form-column) form.inquiry-grid select {
+    --inquiry-border: linear-gradient(135deg, #e5e7eb, #cbd5e1);
+    background-image: var(--inquiry-arrow), linear-gradient(white, white), var(--inquiry-border);
+    background-clip: padding-box, padding-box, border-box;
+  }
+
+  :is(.contact-us-form, .form-column) form.inquiry-grid select:focus {
+    --inquiry-border: linear-gradient(135deg, #07b1bc, #13929d);
+  }
+
+  /* Pleasanton puts the padding and border on the enclosing label. */
+  #pleasanton-quote-form label.half {
+    grid-template-rows: auto 1fr;
+  }
+
+  #pleasanton-quote-form label select {
+    padding-right: 1.5rem;
+    background: var(--inquiry-arrow) right center / 1rem 1rem no-repeat;
+  }
+}
