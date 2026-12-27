@@ -187,7 +187,6 @@
   position: absolute;
   inset: 0;
 }
-.booth-optics,
 .booth-led {
   display: none;
 }
@@ -197,8 +196,12 @@
   .booth-housing {
     filter: grayscale(1);
   }
-  .booth-body .booth-optics {
-    display: block;
+  /* Restore the original lens and screen colors over the neutral housing. */
+  .booth-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../images/open-air-photo-booth.webp") center / 100% 100% no-repeat;
     clip-path: inset(6% 36.6% 61% 31.6%);
   }
   .booth-led {
