@@ -10,23 +10,88 @@
             });
         });
     });
-    let eventSlider = new Swiper(".event-slider", {
-        slidesPerView: 1,
-        spaceBetween: 130,
-        loop: !0,
-        autoplay: {
-            delay: 2500,
-            disableOnInteraction: !1,
-        },
-        navigation: {
-            nextEl: ".next-event",
-            prevEl: ".prev-event",
-        },
-        pagination: {
-            el: ".event-slider-pagination",
-            clickable: !0,
-        },
-    });
+    const eventGallery = document.querySelector(".event-slider-container");
+    if (eventGallery && typeof Swiper !== "undefined") {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const slider = new Swiper(eventGallery.querySelector(".event-slider"), {
+            slidesPerView: 1,
+            // Pull the scaled previews closer, leaving a narrow gap beside the photo.
+            spaceBetween: "-7%",
+            loop: true,
+            loopAdditionalSlides: 1,
+            speed: reducedMotion.matches ? 0 : 510,
+            autoplay: {
+                delay: 2500,
+                waitForTransition: false,
+                disableOnInteraction: false,
+                enabled: !reducedMotion.matches,
+            },
+            navigation: {
+                nextEl: eventGallery.querySelector(".next-event"),
+                prevEl: eventGallery.querySelector(".prev-event"),
+            },
+            on: {
+                slideChange(swiper) {
+                    swiper.slides.forEach((slide, index) => {
+                        const active = index === swiper.activeIndex;
+                        slide.setAttribute("aria-hidden", String(!active));
+                        slide.querySelector("a").tabIndex = active ? 0 : -1;
+                    });
+                },
+            },
+        });
+
+        // Keep the opening photo in place until the gallery enters the viewport.
+        let visible = !("IntersectionObserver" in window);
+        let hovering = false;
+        function updateRotation() {
+            if (!visible || hovering || reducedMotion.matches || eventGallery.querySelector(":focus-visible")) {
+                slider.autoplay.stop();
+            } else {
+                slider.autoplay.start();
+            }
+        }
+        updateRotation();
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                updateRotation();
+            }).observe(eventGallery);
+        }
+        eventGallery.addEventListener("pointerenter", (event) => {
+            hovering = event.pointerType === "mouse";
+            updateRotation();
+        });
+        eventGallery.addEventListener("pointerleave", () => {
+            hovering = false;
+            updateRotation();
+        });
+        eventGallery.addEventListener("focusin", updateRotation);
+        eventGallery.addEventListener("focusout", () => requestAnimationFrame(updateRotation));
+        reducedMotion.addEventListener("change", () => {
+            slider.params.speed = reducedMotion.matches ? 0 : 510;
+            updateRotation();
+        });
+
+        eventGallery.addEventListener("keydown", (event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                if (event.key === "ArrowLeft") slider.slidePrev();
+                else slider.slideNext();
+            }
+        });
+
+        // The main photo still links to Instagram. Tapping a preview brings it forward.
+        eventGallery.addEventListener("click", (event) => {
+            const slide = event.target.closest(".swiper-slide");
+            if (!slide || slide.classList.contains("swiper-slide-active")) return;
+            event.preventDefault();
+            if (slide.classList.contains("swiper-slide-prev")) slider.slidePrev();
+            if (slide.classList.contains("swiper-slide-next")) slider.slideNext();
+        });
+    }
+
         const aboutLink = document.getElementById("scrollToAbout");
         if (aboutLink) {
             aboutLink.addEventListener("click", function(event) {

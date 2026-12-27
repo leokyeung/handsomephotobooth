@@ -743,9 +743,6 @@ header.open .hamburger span:nth-child(4) {
     aspect-ratio: 0.9;
     overflow: hidden;
 }
-/* .event-img {
-    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-} */
 .gallery-item img {
     width: 100%;
     height: 100%;
@@ -758,36 +755,160 @@ header.open .hamburger span:nth-child(4) {
 }
 
 .previous-event-section {
-    background-color: white;
+    --event-width: 68%;
+    --event-inset: 7%;
+    --event-button: 34px;
+    padding: min(5vw, 60px) 0 min(4vw, 56px);
+    background: radial-gradient(ellipse at 50% 35%, #39281d, #201711 34%, transparent 71%),
+        linear-gradient(148deg, #181512, #0e0c0a 72%);
+    scroll-margin-top: 90px;
 }
+
+.previous-event-section h2 {
+    margin: 0 0 min(4.3vw, 48px);
+    color: var(--ivory);
+    font: 400 min(5.2vw, 54px)/1.17 var(--hero-serif);
+    letter-spacing: -.042em;
+}
+
+.previous-event-section em {
+    font-style: italic;
+    color: var(--champagne);
+}
+
 .event-slider-container {
     position: relative;
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 20px 70px !important;
+    overflow: hidden;
+    isolation: isolate;
 }
-.event-slider-pagination {
-    margin-top: 1.5rem;
+
+/* Fade the two previews at the outside edges. */
+.event-slider-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+    background: linear-gradient(90deg, #0c0907a3, transparent 15%, transparent 85%, #0c0907a3);
 }
-.swiper-pagination-bullet-active {
-    background-color: var(--primaryColor) !important;
+
+.swiper.event-slider {
+    width: var(--event-width);
+    aspect-ratio: 3 / 2;
+    overflow: visible;
+    touch-action: pan-y pinch-zoom;
 }
+
+.event-slider .event-img {
+    height: 100%;
+    transform: scale(.82);
+    opacity: .63;
+    background: #2c211b;
+}
+
+.event-slider .swiper-slide-active .event-img,
+.event-slider .swiper-slide-duplicate-active .event-img,
+.event-slider:not(.swiper-initialized) .swiper-slide:first-child .event-img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.event-slider .swiper-slide-active {
+    z-index: 1;
+}
+
+.event-img a, .event-img picture, .event-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .event-slider-nav {
     position: absolute;
     top: 50%;
-    width: 60px;
-    transform: translateY(-60%);
-    cursor: pointer;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: var(--event-button);
+    height: var(--event-button);
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #ffdcbd88;
+    background: rgba(20, 15, 11, .82);
+    color: var(--champagne);
+    box-shadow: 0 2px 8px #0003;
 }
-.prev-event {
-    left: 0;
+
+.event-slider-nav::before {
+    content: "";
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
-.next-event {
-    right: 0;
-}
+
 .event-slider-nav svg {
-    width: 100%;
-    height: auto;
+    width: 48%;
+    height: 48%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.prev-event {
+    left: var(--event-inset);
+    transform: translate(-50%, -50%);
+}
+
+.next-event {
+    right: var(--event-inset);
+    transform: translate(50%, -50%);
+}
+
+.event-slider-nav:focus-visible,
+.event-slider-nav:active {
+    background: var(--champagne);
+    color: #0e0c0a;
+}
+
+@media (hover: hover) {
+    .event-slider-nav:hover {
+        background: var(--champagne);
+        color: #0e0c0a;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .event-slider.swiper-initialized .event-img {
+        transition: transform .51s cubic-bezier(.22,.72,.2,1), opacity .51s ease;
+    }
+    .event-slider .swiper-wrapper {
+        transition-timing-function: cubic-bezier(.22,.72,.2,1);
+    }
+}
+
+@media (max-width: 768px) {
+    .previous-event-section {
+        --event-width: 90%;
+        --event-inset: max(5%, 22px);
+        --event-button: 32px;
+        padding: 9vw 0 7vw;
+    }
+
+    .previous-event-section h2 {
+        margin-bottom: 7vw;
+        font-size: min(7.95vw, 48px);
+    }
+
+    .event-slider-container::after {
+        background: linear-gradient(90deg, #0c0907a3, transparent 5%, transparent 95%, #0c0907a3);
+    }
 }
 .pricing-section {
     background-image: linear-gradient(to right bottom, rgba(142, 57, 153, 0.75), rgba(30, 115, 172, 0.75)), url(../images/isle.jpg);
@@ -2292,12 +2413,6 @@ footer {
     }
     .galleries {
         margin-top: 1.25rem;
-    }
-    .event-slider-container {
-        padding: 0 !important;
-    }
-    .event-slider-nav {
-        display: none;
     }
     .contact-us-form .row {
         -webkit-box-orient: vertical;
