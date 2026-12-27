@@ -266,6 +266,5 @@
     .hero-actions { gap: 4vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     .home-page > header, .home-page .nav-list, .home-page .nav-contact { transition: none; }
 }
