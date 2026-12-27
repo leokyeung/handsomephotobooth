@@ -29,7 +29,7 @@
             const bounds = video.getBoundingClientRect();
             const style = window.getComputedStyle(video);
             report.textContent = JSON.stringify({
-                revision: "20261226-venue",
+                revision: "20261226-autoplay",
                 page: window.location.pathname,
                 playResults,
                 error: video.error ? { code: video.error.code, message: video.error.message } : null,
@@ -86,10 +86,8 @@
         venue.textContent = name;
     }
 
-    let wantsPlayback = !reducedMotion.matches && !connection?.saveData;
-
     function playVideo() {
-        if (!wantsPlayback || !video.hasAttribute("src")) return;
+        if (connection?.saveData || !video.hasAttribute("src")) return;
         recordPlayback({ result: "requested" });
         video.play().then(
             () => recordPlayback({ result: "playing" }),
@@ -101,18 +99,22 @@
     }
 
     function updateVideo() {
+        if (connection?.saveData) {
+            video.hidden = true;
+            if (video.hasAttribute("src")) {
+                video.pause();
+                video.removeAttribute("src");
+                video.load();
+            }
+            updateVenue();
+            return;
+        }
+
         const source = mobile.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
         if (video.getAttribute("src") !== source) {
             video.pause();
             video.hidden = true;
             updateVenue();
-            if (!wantsPlayback) {
-                if (video.hasAttribute("src")) {
-                    video.removeAttribute("src");
-                    video.load();
-                }
-                return;
-            }
             // Keep the responsive picture visible until the first frame plays.
             video.muted = true;
             video.playsInline = true;
@@ -124,8 +126,8 @@
             }
             video.src = source;
             if (mobile.matches) video.load();
+            playVideo();
         }
-        playVideo();
     }
 
     video.addEventListener("playing", () => {
@@ -137,23 +139,11 @@
         video.hidden = true;
         updateVenue();
     });
-    function stopForPreference() {
-        if (!reducedMotion.matches && !connection?.saveData) return;
-        wantsPlayback = false;
-        video.pause();
-        if (connection?.saveData && video.hasAttribute("src")) {
-            video.hidden = true;
-            video.removeAttribute("src");
-            video.load();
-            updateVenue();
-        }
-    }
 
     video.addEventListener("canplay", retryMobilePlayback);
     document.addEventListener("visibilitychange", retryMobilePlayback);
     window.addEventListener("pageshow", retryMobilePlayback);
     mobile.addEventListener("change", updateVideo);
-    reducedMotion.addEventListener("change", stopForPreference);
-    connection?.addEventListener("change", stopForPreference);
+    connection?.addEventListener("change", updateVideo);
     updateVideo();
 })();
