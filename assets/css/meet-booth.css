@@ -1,0 +1,338 @@
+/* Homepage only. Keep the same text and order at every screen size. */
+.meet-booth {
+  background: radial-gradient(ellipse 47% 83% at 27% 50%, #201c19, #100f0e 47%, #070706 77%, #040404);
+  overflow: hidden;
+  padding: 0;
+  scroll-margin-top: clamp(76px, 7.5vw, 120px);
+  color: var(--ivory);
+  font:
+    400 clamp(14px, 1.111vw, 16px)/1.4 "DM Sans",
+    Arial,
+    sans-serif;
+}
+.meet-booth + .about-section {
+  padding-block: 2rem 4.6875rem;
+}
+.booth-layout {
+  max-width: 1440px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 51% 49%;
+  align-content: center;
+  align-items: center;
+  padding: 3.75em 0;
+}
+.booth-intro,
+.booth-features {
+  position: relative;
+  width: min(36em, 90%);
+}
+.booth-intro {
+  align-self: end;
+  padding-bottom: 0.75em;
+}
+.booth-intro h2 {
+  font: 400 4.32em/1.13 var(--hero-serif);
+  letter-spacing: -0.051em;
+  margin: 0 0 0.28em -0.045em;
+  color: inherit;
+  text-align: inherit;
+}
+.booth-intro em {
+  font-style: italic;
+  color: var(--champagne);
+}
+.meet-booth p {
+  color: #c7c2bc;
+  font:
+    400 max(15px, 1.03em)/1.43 "DM Sans",
+    Arial,
+    sans-serif;
+  text-wrap: pretty;
+}
+.booth-intro p {
+  font-size: 1.1em;
+  line-height: 1.55;
+  color: #e4dfd9;
+}
+.booth-features li {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  padding: 1em 0;
+}
+.booth-features li + li {
+  border-top: 1px solid #f6d9b828;
+}
+.meet-booth svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 2.28em;
+  height: 2.28em;
+  color: var(--champagne);
+  flex-shrink: 0;
+}
+.booth-features h3 {
+  font:
+    700 1.29em/1.3 "DM Sans",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.026em;
+  margin: 0 0 0.2em;
+  color: inherit;
+}
+.booth-cta {
+  align-self: start;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5em;
+  margin-top: 1.2em;
+  border-radius: 3em;
+  background: var(--champagne);
+  font-size: 1.1em;
+  line-height: 1.2;
+  font-weight: 700;
+  padding: 1em 1.5em;
+  color: #1a111a;
+}
+.booth-cta svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: inherit;
+}
+.booth-cta:hover {
+  background: var(--ivory);
+}
+.booth-cta:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+/* Presentation stand and local glow. */
+.meet-booth figure {
+  position: relative;
+  grid-row: 1/4;
+  grid-column: 1;
+  margin: 0 auto;
+  width: 90%;
+  max-width: 40em;
+  aspect-ratio: 40/42;
+  align-self: center;
+  isolation: isolate;
+}
+.meet-booth figure:before {
+  content: "";
+  position: absolute;
+  inset: 66% -28% -25%;
+  background: radial-gradient(ellipse at 50% 54%, #ab87624d, #5034212b 42%, transparent 68%);
+  z-index: -2;
+}
+.booth-stage {
+  position: absolute;
+  left: 13%;
+  bottom: 3.8%;
+  width: 74%;
+  height: 14%;
+  border-radius: 50%;
+  background: linear-gradient(
+    95deg,
+    #181512,
+    #785f4a 12%,
+    #362a20 23%,
+    #161311 52%,
+    #37322d 78%,
+    #13120f 96%
+  );
+  box-shadow:
+    0 0.8em 0.7em -0.1em #000c,
+    0 1.15em 1.65em 0 #0008;
+  z-index: -1;
+}
+.booth-stage:before {
+  content: "";
+  position: absolute;
+  inset: -15% 0 15%;
+  border-radius: 100%;
+  background:
+    radial-gradient(ellipse at 54% 49%, #090808 0%, #27231e 29%, transparent 60%),
+    linear-gradient(166deg, #69584a, #28231e 42%, #151412 69%, #483d30);
+  box-shadow:
+    0 0.09em 0.04em #e6c6a0ab,
+    inset 0 1px 2px #b29576;
+}
+.booth-stage:after {
+  content: "";
+  position: absolute;
+  inset: -1% 25% 20%;
+  background: #000b;
+  filter: blur(0.46em);
+  border-radius: 50%;
+}
+
+.booth-body {
+  height: 94%;
+  aspect-ratio: 2/3;
+  position: relative;
+  margin: auto;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.booth-body img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.booth-optics,
+.booth-led {
+  display: none;
+}
+
+/* The static photo is the fallback. Trace its LED edge on the upper 1024 by 768 half. */
+@supports (mask-image: linear-gradient(black, white)) and (width: 1cqw) {
+  .booth-housing {
+    filter: grayscale(1);
+  }
+  .booth-body .booth-optics {
+    display: block;
+    clip-path: inset(6% 36.6% 61% 31.6%);
+  }
+  .booth-led {
+    display: block;
+    position: absolute;
+    inset: 0 0 50%;
+    pointer-events: none;
+  }
+  .booth-led span {
+    display: block;
+    position: absolute;
+    inset: 0;
+    mask: var(--strip) center / 100% 100% no-repeat;
+  }
+  .booth-led span::before {
+    content: "";
+    position: absolute;
+    left: -2.25%;
+    top: -22.15%;
+    width: 100%;
+    aspect-ratio: 1;
+    background: conic-gradient(
+      from 0deg,
+      #00dfff 0deg,
+      #00ffea 26deg,
+      #38ffbb 65deg,
+      #91ffad 89deg,
+      #ffaf66 114deg,
+      #ff518e 146deg,
+      #ff39b9 181deg,
+      #de3cff 222deg,
+      #843fff 258deg,
+      #3062ff 290deg,
+      #00adff 320deg,
+      #50faff 340deg,
+      #f2ffff 346deg,
+      #43ffff 351deg,
+      #00dfff 360deg
+    );
+    animation: booth-rim 5s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  .booth-led.aura {
+    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='106' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
+    filter: blur(8cqw);
+    opacity: 0.48;
+    z-index: -1;
+  }
+  .booth-led.spill {
+    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='28' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
+    filter: blur(1.95cqw);
+    opacity: 0.54;
+  }
+  .booth-led.edge {
+    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='11' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
+  }
+  .booth-led.filament {
+    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='3.4' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
+    opacity: 0.57;
+  }
+  .booth-led.filament span::before {
+    background: conic-gradient(from 0deg, #ceffff, #dcfff2, #ffe3cc, #ffdef2, #f2dfff, #d5dcff, #ceffff);
+  }
+}
+@keyframes booth-rim {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booth-led span::before {
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+  .meet-booth {
+    font-size: clamp(15px, 4.1vw, 17px);
+    background: radial-gradient(ellipse 75% 39% at 50% 31%, #221e1a, #100e0d 58%, #040404);
+  }
+  .booth-layout {
+    display: flex;
+    flex-direction: column;
+    max-width: 32em;
+    padding: 2.15em 5.5% 2.6em;
+  }
+  .booth-intro,
+  .booth-features {
+    width: 100%;
+  }
+  .booth-intro {
+    text-align: center;
+    padding: 0;
+  }
+  .booth-intro h2 {
+    font-size: 2.9em;
+    line-height: 1.2;
+    margin: 0 0 0.33em;
+  }
+  .meet-booth p {
+    font-size: max(14px, 0.93em);
+  }
+  .booth-intro p {
+    font-size: 1em;
+    text-wrap: balance;
+  }
+  .meet-booth figure {
+    width: 100%;
+    height: 17em;
+    aspect-ratio: auto;
+    margin: 1.25em 0 0.45em;
+  }
+  .booth-stage {
+    width: 57%;
+    left: 21.5%;
+  }
+  .booth-features li {
+    gap: 1em;
+    align-items: start;
+    padding: 0.95em 0;
+  }
+  .booth-features svg {
+    width: 1.7em;
+    height: 1.7em;
+    margin-top: 0.12em;
+  }
+  .booth-features h3 {
+    font-size: 1.075em;
+    letter-spacing: -0.022em;
+  }
+  .booth-cta {
+    font-size: 1em;
+    align-self: center;
+    margin-top: 0.85em;
+    gap: 1em;
+    padding: 0.95em 1.25em;
+  }
+}

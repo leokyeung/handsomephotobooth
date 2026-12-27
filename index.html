@@ -418,6 +418,7 @@ connect-src 'self'
   <link rel="stylesheet" href="./assets/css/seo-guides.css?v=20261225-pairs" />
   <link rel="stylesheet" href="./assets/css/inquiry-select.css?v=20261225-narrow" />
   <link rel="stylesheet" href="./assets/css/home-hero.css?v=20261226-type" />
+  <link rel="stylesheet" href="./assets/css/meet-booth.css" />
   </head>
 
   <body class="home-page">
@@ -554,60 +555,111 @@ connect-src 'self'
       </section>
       <!-- Hero Section End -->
 
-      <!-- About Section -->
-      <section class="about-section" id="about">
+      <section id="about" class="meet-booth" aria-labelledby="features-title">
+        <div class="booth-layout">
+          <div class="booth-intro">
+            <h2 id="features-title">
+              Meet the
+              <em>Booth</em>
+            </h2>
+            <p>
+              Our open-air photo booth combines professional DSLR photography, unlimited instant prints and
+              custom-designed templates for weddings, corporate events and private parties across the San Francisco
+              Bay Area.
+            </p>
+          </div>
+          <figure>
+            <div class="booth-stage"></div>
+            <div class="booth-body">
+              <span class="booth-led aura" aria-hidden="true"><span></span></span>
+              <img
+                class="booth-housing"
+                width="1024"
+                height="1536"
+                alt="White open-air photo booth with a ring light, touchscreen and color-changing edge lights"
+                src="./assets/images/open-air-photo-booth.webp"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="booth-optics"
+                width="1024"
+                height="1536"
+                alt=""
+                src="./assets/images/open-air-photo-booth.webp"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="booth-led spill" aria-hidden="true"><span></span></span>
+              <span class="booth-led edge" aria-hidden="true"><span></span></span>
+              <span class="booth-led filament" aria-hidden="true"><span></span></span>
+            </div>
+          </figure>
+          <ul class="booth-features">
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path d="M5 9h4l2.6-4h8.8L23 9h4a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z" />
+                <circle cx="16" cy="17.6" r="6.3" />
+                <path d="M25 13h1" />
+              </svg>
+              <div>
+                <h3>DSLR camera &amp; studio lighting</h3>
+                <p>Soft, even light keeps every face clear when the whole wedding party squeezes in.</p>
+              </div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M2 12h11v4c0 7-11 7-11 0zm17 0h11v4c0 7-11 7-11 0zM13 14q3-3 6 0M2 12l2-5h3m23 5-2-5h-3M16 24c-5-4-6 5-12 2 1 4 9 5 12 1 3 4 11 3 12-1-6 3-7-6-12-2Z"
+                />
+              </svg>
+              <div>
+                <h3>70+ curated props</h3>
+                <p>Pick a hat, sign or pair of oversized glasses. We refresh the collection twice a year.</p>
+              </div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <g transform="rotate(9 16 16)">
+                  <rect x="7" y="3" width="21" height="25" rx="1.5" />
+                  <path d="M11 7h13v13H11zM12 18l4-4 3 3 2-2 3 3M4 9H2v21h19" />
+                  <circle cx="20.5" cy="10.5" r="1" />
+                </g>
+              </svg>
+              <div>
+                <h3>Custom print templates</h3>
+                <p>
+                  Get unlimited photo strips or 4×6 prints designed to match your wedding colors or company branding.
+                </p>
+              </div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <circle cx="12" cy="9" r="5" />
+                <path
+                  d="M2 27v-2a10 9 0 0 1 14-8.3M20 10l1.2-3.8L25 5l-3.8-1.2L20 0l-1.2 3.8L15 5l3.8 1.2Z"
+                  transform="translate(5 2)"
+                />
+                <circle cx="23" cy="23" r="7" />
+                <path d="m20 23 2 2 4-4" />
+              </svg>
+              <div>
+                <h3>On-site photo booth attendant</h3>
+                <p>Your attendant helps guests use the booth, suggests poses and keeps the line moving.</p>
+              </div>
+            </li>
+          </ul>
+          <a class="booth-cta" href="#contact">
+            Check Availability &amp; Pricing
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Client reviews -->
+      <div class="about-section">
         <div class="container">
           <div class="about-content">
-            <div class="about-text">
-              <h2 class="gradient">Premium Photo Booth Rentals for Bay Area Events</h2>
-
-              <p style="font-weight: 600; color: #667eea; font-size: 1.1rem; text-align: center; margin-bottom: 10px;"><span class="award-shimmer">🏆 Best of Weddings 2024 & 2025 & 2026 🏆</span></p>
-
-              <p class="introduction" style="text-align: center; max-width: 800px; margin: 0 auto 30px; line-height: 1.8;">
-                Handsome Photobooth delivers premium photo booth rentals across the Bay Area for weddings, corporate events, and private parties. We pair professional, studio-grade photography with unforgettable interactive experiences that keep your guests entertained and create lasting keepsakes.
-              </p>
-
-              <div class="seo-feature-grid">
-                <!-- Card 1: DSLR Quality -->
-                <div class="seo-feature-card">
-                  <div class="card-icon">📸</div>
-                  <h3>DSLR Studio Quality</h3>
-                  <p>State-of-the-art DSLR cameras and professional studio-grade lighting ensure flawless, picture-perfect shots that rival a professional studio.</p>
-                </div>
-                
-                <!-- Card 2: Props -->
-                <div class="seo-feature-card">
-                  <div class="card-icon">🎩</div>
-                  <h3>70+ Curated Props</h3>
-                  <p>A handpicked collection of 70+ hilarious hats, playful signs, and photo-ready accessories. We refresh our props twice a year to keep every event fresh, fun, and on trend.</p>
-                </div>
-                
-                <!-- Card 3: Templates -->
-                <div class="seo-feature-card">
-                  <div class="card-icon">🎨</div>
-                  <h3>Bespoke Templates</h3>
-                  <p>Personally customized, professional print layouts designed from scratch to seamlessly match your event's unique theme and colors.</p>
-                </div>
-                
-                <!-- Card 4: Attendant -->
-                <div class="seo-feature-card">
-                  <div class="card-icon">🤹🏻‍♂️</div>
-                  <h3>On-Site Expert Support</h3>
-                  <p>A friendly, professional booth attendant on-site to assist guests, suggest fun poses, and ensure a flawless, worry-free experience.</p>
-                </div>
-              </div>
-              <div class="seo-cta-section seo-cta-section--single">
-                <div class="seo-cta-card">
-                  <div class="seo-cta-content">
-                    <h3>Ready to Book Your Bay Area Photo Booth?</h3>
-                    <p>Premium dates fill up fast — secure yours in under 60 seconds.</p>
-                    <a href="#contact" class="seo-cta-button">Check Availability &amp; Pricing →</a>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <br />
             <section class="review-strip" aria-labelledby="review-strip-title">
               <h2 id="review-strip-title">Our clients say it best</h2>
               <div class="review-platforms">
@@ -669,8 +721,8 @@ connect-src 'self'
             </section>
           </div>
         </div>
-      </section>
-      <!-- About Section End -->
+      </div>
+      <!-- Client reviews end -->
       <!-- Pricing Section -->
       <section class="pricing-section" id="pricing">
         <br /><br />
