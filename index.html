@@ -419,6 +419,7 @@ connect-src 'self'
   <link rel="stylesheet" href="./assets/css/inquiry-select.css?v=20261225-narrow" />
   <link rel="stylesheet" href="./assets/css/home-hero.css?v=20261226-scroll" />
   <link rel="stylesheet" href="./assets/css/meet-booth.css?v=20261226-rim" />
+  <link rel="stylesheet" href="./assets/css/glam-package.css" />
   </head>
 
   <body class="home-page">
@@ -711,80 +712,68 @@ connect-src 'self'
       </div>
       <!-- Client reviews end -->
       <!-- Pricing Section -->
-      <section class="pricing-section" id="pricing">
-        <br /><br />
-        <div class="container">
-          <div class="pricing-content">
-            <h2>Package</h2>
-
-            <div class="pricing-container">
-              <div
-                class="pricing-card-wrapper"
-                data-aos="fade-up"
-                data-aos-delay="150"
-              >
-                <div class="pricing-two-column">
-                  <!-- Left Column: Props & Equipment -->
-                  <div class="pricing-column pricing-equipment">
-                    <div class="equipment-video-container">
-                      <video
-                        id="myVideo"
-                        src="./assets/videos/booth.mp4"
-                        type="video/mp4"
-                        autoplay
-                        loop
-                        muted
-                        playsinline
-                        title="Photo Booth"
-                      ></video>
-                    </div>
-                  </div>
-
-                  <!-- Right Column: Package Details -->
-                  <div class="pricing-column pricing-details">
-                    <h3 class="pricing-plan">3 Hours Glam Package</h3>
-                    <h4 class="price">$<span class="amount">899</span></h4>
-                    <h6 class="card1">
-                      Includes 3 operating hours of the photobooth
-                    </h6>
-                    <ul class="pricing-benefit-list">
-                      <li>
-                        Photos are taken from a DSLR Camera & Instantly
-                        Downloadable via QR Code
-                      </li>
-                      <li>
-                        Unlimited 2x6 (Strip) or 4x6 High-Quality Instant Prints
-                      </li>
-                      <li>Over 70+ Hilarious & Cute Props</li>
-                      <li>Personalized Photobooth Templates by Designer</li>
-                      <li>Professional Booth Attendant to assist Guest</li>
-                      <li>Downloadable Album on Google Photos</li>
-                      <li>Modern Backdrop</li>
-                      <li>Professional Studio Grade Lighting</li>
-                    </ul>
-                    <div class="addons-section">
-                      <h6 class="addons-title">Add-on Services</h6>
-                      <div class="addons-list">
-                        <div class="addon-item">
-                          <span class="addon-name">Additional Hour</span>
-                          <span class="addon-price">$150</span>
-                        </div>
-                        <div class="addon-item">
-                          <span class="addon-name"
-                            >Photo Album with All Pictures</span
-                          >
-                          <span class="addon-price">$49</span>
-                        </div>
-                        <div class="addon-item">
-                          <span class="addon-name">Scrapbook Service</span>
-                          <span class="addon-price">$99</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <section id="pricing" class="glam-package" aria-labelledby="package-heading">
+        <div class="package-card">
+          <div class="package-intro">
+            <div>
+              <h2 id="package-heading">The <em>Glam</em><br />Package</h2>
+              <p class="package-price">$899 <span>For 3 Hours</span></p>
             </div>
+            <div class="package-prints" role="img" aria-label="Two wedding photo strips of the couple and their guests"></div>
+          </div>
+
+          <h3>What’s Included</h3>
+          <div class="package-benefits">
+            <ul class="package-highlights">
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 6.5h3L9 4h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                <strong>Professional DSLR Photos</strong>
+                <p>All photos include our Glam Filter for a smooth, natural finish and are available for instant download via QR code.</p>
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <g transform="rotate(-10 7 12)">
+                    <rect x="4" y="2" width="6" height="20" rx=".5" />
+                    <path d="M4 8h6M4 13.5h6M4 19h6" />
+                  </g>
+                  <g transform="rotate(10 17 12)">
+                    <rect x="14" y="2" width="6" height="20" rx=".5" />
+                    <path d="M14 8h6M14 13.5h6M14 19h6" />
+                  </g>
+                </svg>
+                <strong>Unlimited Instant Prints</strong>
+                <p>Choose 2×6 photo strips or 4×6 prints.</p>
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="m2 22 4-13 9 9Zm3-8 5 5M10 9l1-2a2 2 0 0 0-1-3L9 3m5 7 3-3q1-1 0-3l1-2m-3 12q3-4 7-1M5 4h.1M20 18h.1M21 7h.1" />
+                </svg>
+                <strong>70+ Fun Props</strong>
+                <p>We refresh our collection twice a year to keep up with the latest trends.</p>
+              </li>
+            </ul>
+            <ul class="package-inclusions">
+              <li>Personalized Print Template By Our Designer</li>
+              <li>Professional On-Site Booth Attendant</li>
+              <li>Downloadable Google Photos Album</li>
+              <li>Modern Backdrop</li>
+              <li>Professional Studio Lighting</li>
+            </ul>
+          </div>
+
+          <div class="package-extras">
+            <h3>Optional Add-Ons</h3>
+            <dl>
+              <dt>Additional Hour</dt>
+              <dd>$150</dd>
+              <dt>Photo Album With All Pictures</dt>
+              <dd>$49</dd>
+              <dt>Scrapbook Service</dt>
+              <dd>$99</dd>
+            </dl>
           </div>
         </div>
       </section>
