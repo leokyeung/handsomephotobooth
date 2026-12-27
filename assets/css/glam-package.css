@@ -137,6 +137,42 @@
   stroke-linejoin: round;
 }
 
+/* Two 2×6 prints, each with three photo windows and a wider bottom margin. */
+.package-print-icon {
+  position: relative;
+  height: 24px;
+  color: var(--champagne);
+  --photo-window: #100e0c;
+}
+
+.package-print-icon > span {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 7.5px;
+  height: 22.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translateX(-113%) rotate(-10deg);
+}
+
+.package-print-icon > span + span {
+  transform: translateX(13%) rotate(10deg);
+  box-shadow: 0 0 0 1px var(--photo-window);
+}
+
+.package-print-icon > span::before {
+  content: "";
+  position: absolute;
+  left: 1.25px;
+  top: 1.5px;
+  width: 5px;
+  height: 4.5px;
+  border-radius: .35px;
+  background: var(--photo-window);
+  box-shadow: 0 5.75px var(--photo-window), 0 11.5px var(--photo-window);
+}
+
 .package-highlights strong {
   font-size: clamp(16px, 4.5cqw, 19px);
   font-weight: 600;
