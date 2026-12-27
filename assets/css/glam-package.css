@@ -1,18 +1,16 @@
-/* Homepage package. Size the typography and print samples to the card. */
+/* Keep the warm light behind the strips as the background spans the page. */
 .glam-package {
-  padding: clamp(24px, 4vw, 56px) clamp(12px, 3vw, 32px);
-  background: #f4f2f2;
+  padding: clamp(18px, 2vw, 32px) 0 clamp(28px, 3vw, 48px);
+  background:
+    radial-gradient(ellipse min(64vw, 460px) 46% at calc(50% + min(27vw, 240px)) 18%,
+      #422f24, #221a15 46%, transparent),
+    linear-gradient(145deg, #151311, #080706 65%);
 }
 
 .package-card {
   container-type: inline-size;
-  max-width: 740px;
+  max-width: 920px;
   margin: 0 auto;
-  overflow: hidden;
-  border-radius: 18px;
-  background:
-    radial-gradient(ellipse 55% 49% at 87% 13%, #493328, #231b17 45%, transparent 87%),
-    linear-gradient(145deg, #161311, #0a0908 65%);
   font: 400 15px/1.4 "DM Sans", Arial, sans-serif;
   color: var(--ivory);
 }
