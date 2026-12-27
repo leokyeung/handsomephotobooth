@@ -12,6 +12,7 @@
     });
     const eventGallery = document.querySelector(".event-slider-container");
     if (eventGallery && typeof Swiper !== "undefined") {
+        // Reduce Motion removes the slide transition, not the photo timer.
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const slider = new Swiper(eventGallery.querySelector(".event-slider"), {
             slidesPerView: 1,
@@ -24,7 +25,6 @@
                 delay: 2500,
                 waitForTransition: false,
                 disableOnInteraction: false,
-                enabled: !reducedMotion.matches,
             },
             navigation: {
                 nextEl: eventGallery.querySelector(".next-event"),
@@ -45,7 +45,7 @@
         let visible = !("IntersectionObserver" in window);
         let hovering = false;
         function updateRotation() {
-            if (!visible || hovering || reducedMotion.matches || eventGallery.querySelector(":focus-visible")) {
+            if (!visible || hovering || eventGallery.querySelector(":focus-visible")) {
                 slider.autoplay.stop();
             } else {
                 slider.autoplay.start();
@@ -70,7 +70,6 @@
         eventGallery.addEventListener("focusout", () => requestAnimationFrame(updateRotation));
         reducedMotion.addEventListener("change", () => {
             slider.params.speed = reducedMotion.matches ? 0 : 510;
-            updateRotation();
         });
 
         eventGallery.addEventListener("keydown", (event) => {
