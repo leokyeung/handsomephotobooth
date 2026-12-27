@@ -2510,6 +2510,16 @@ footer {
     height: 15px;
 }
 
+.client-full p:last-child {
+    margin-bottom: 0;
+}
+
+.client-quote button[aria-expanded="true"] {
+    display: flex;
+    width: fit-content;
+    margin: 16px auto 0;
+}
+
 .client-quote button[aria-expanded="true"] svg {
     transform: rotate(180deg);
 }
@@ -2520,6 +2530,10 @@ footer {
     align-items: center;
     gap: 20px;
     margin-top: clamp(33px, 6vw, 56px);
+}
+
+.client-reviews:has(.client-story:not([hidden]) button[aria-expanded="true"]) .client-controls {
+    margin-top: 24px;
 }
 
 .client-controls button {
