@@ -1,19 +1,14 @@
 (() => {
     const galleryTabs = document.querySelectorAll(".gallery-tabs > .tab");
-    const galleryTabIndicator = document.querySelector(".gallery-tabs > .tab-indicator");
-    const galleries = document.querySelectorAll(".gallery");
-    galleryTabs.forEach((tab, index) => {
+    galleryTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
-            galleryTabs.forEach((tab) => {
-                tab.classList.remove("active")
+            galleryTabs.forEach((button) => {
+                const selected = button === tab;
+                button.setAttribute("aria-pressed", String(selected));
+                const gallery = document.getElementById(button.getAttribute("aria-controls"));
+                gallery.classList.toggle("active", selected);
             });
-            galleries.forEach((gallery) => {
-                gallery.classList.remove("active")
-            });
-            galleryTabIndicator.style.left = `${index * 140}px`;
-            tab.classList.add("active");
-            galleries[index].classList.add("active")
-        })
+        });
     });
     let eventSlider = new Swiper(".event-slider", {
         slidesPerView: 1,
