@@ -2465,6 +2465,10 @@ footer {
     align-self: start;
 }
 
+.client-quote:has(.client-full:not([hidden])) .client-stars {
+    text-align: center;
+}
+
 .client-full p {
     margin: 0 0 .85em;
     font: inherit;
