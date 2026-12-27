@@ -303,7 +303,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .booth-led span::before {
-    animation: none;
+    /* Keep the color cycle on the stationary rim, at one third of its usual speed. */
+    animation-duration: 15s;
   }
 }
 @media (max-width: 900px) {
