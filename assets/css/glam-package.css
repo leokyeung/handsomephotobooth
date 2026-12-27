@@ -1,0 +1,252 @@
+/* Homepage package. Size the typography and print samples to the card. */
+.glam-package {
+  padding: clamp(24px, 4vw, 56px) clamp(12px, 3vw, 32px);
+  background: #f4f2f2;
+}
+
+.package-card {
+  container-type: inline-size;
+  max-width: 740px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 55% 49% at 87% 13%, #493328, #231b17 45%, transparent 87%),
+    linear-gradient(145deg, #161311, #0a0908 65%);
+  font: 400 15px/1.4 "DM Sans", Arial, sans-serif;
+  color: var(--ivory);
+}
+
+.package-intro,
+.package-card > h3,
+.package-benefits,
+.package-extras {
+  margin-inline: 6%;
+}
+
+.package-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(198px, 58cqw, 290px);
+  padding: 6% 0 5%;
+  margin-bottom: 8px;
+}
+
+.package-intro h2 {
+  margin: 0;
+  color: inherit;
+  text-align: left;
+  font: 400 clamp(32px, 10.7cqw, 68px)/1.08 var(--hero-serif);
+  letter-spacing: -.048em;
+}
+
+.package-intro em {
+  font-style: italic;
+  color: var(--champagne);
+}
+
+.package-price {
+  color: var(--ivory);
+  display: flex;
+  align-items: baseline;
+  gap: .4em;
+  margin-top: .48em;
+  font-size: clamp(25px, 7.9cqw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.05em;
+}
+
+.package-price span {
+  color: #d2cac2;
+  font-size: clamp(13px, 3.65cqw, 18px);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* Both 86 × 261 strips come from the same 480 × 320 wedding gallery image. */
+.package-prints {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-51%);
+  width: 37%;
+  max-width: 200px;
+  aspect-ratio: 1 / 1.3;
+}
+
+.package-prints::before,
+.package-prints::after {
+  content: "";
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 86 / 261;
+  background: #fefdf9 url("../images/thumbnails/gallery/sample/2ba-480.webp") no-repeat;
+  background-size: 558.14% 122.61%;
+  box-shadow: 0 1px 2px #13070460, 0 8px 18px #0008, 0 20px 40px #0004;
+}
+
+.package-prints::before {
+  left: 4%;
+  top: -1%;
+  transform: rotate(-12deg);
+  background-position: 10.66% 44%;
+}
+
+.package-prints::after {
+  right: 4%;
+  top: 2%;
+  transform: rotate(10deg);
+  background-position: 63.2% 44%;
+}
+
+.package-card h3 {
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--champagne);
+}
+
+.package-benefits,
+.package-benefits ul {
+  display: grid;
+  gap: 20px;
+}
+
+.package-benefits li {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.package-benefits .package-highlights {
+  gap: 16px;
+}
+
+.package-highlights svg {
+  width: 24px;
+  height: 24px;
+  justify-self: center;
+  fill: none;
+  stroke: var(--champagne);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.package-highlights strong {
+  font-size: clamp(16px, 4.5cqw, 19px);
+  font-weight: 600;
+  line-height: 1.27;
+  letter-spacing: -.022em;
+}
+
+.package-highlights p {
+  line-height: 1.4;
+  font-weight: 400;
+  grid-column: 2;
+  color: #cec5bd;
+  font-size: clamp(13px, 3.55cqw, 15px);
+  letter-spacing: -.006em;
+  text-wrap: pretty;
+}
+
+.package-benefits .package-inclusions {
+  gap: 9px;
+  font-size: clamp(13px, 3.65cqw, 15px);
+  color: #ede8e2;
+}
+
+.package-inclusions li {
+  position: relative;
+  align-items: start;
+}
+
+.package-inclusions li::before {
+  content: "";
+  justify-self: center;
+  width: 12px;
+  height: 12px;
+  margin-top: calc(.7em - 7px);
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+}
+
+.package-inclusions li::after {
+  content: "";
+  position: absolute;
+  top: calc(.7em - 3px);
+  left: 10.5px;
+  width: 5px;
+  height: 3px;
+  border: solid var(--champagne);
+  border-width: 0 0 1.3px 1.3px;
+  transform: rotate(-45deg);
+}
+
+.package-extras {
+  margin-top: 20px;
+  padding: 20px 0 6%;
+  border-top: 1px solid rgb(255 220 189 / 20%);
+}
+
+.package-extras h3 {
+  margin-bottom: 12px;
+}
+
+.package-extras dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 18px;
+  font-size: clamp(13px, 3.65cqw, 15px);
+  color: #e3dcd5;
+}
+
+.package-extras dd {
+  text-align: right;
+  color: var(--champagne);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 560px) {
+  .package-intro {
+    min-height: clamp(305px, 51cqw, 336px);
+    padding: 4.4% 0 2.6%;
+    margin-bottom: 0;
+  }
+
+  .package-prints {
+    right: 5%;
+  }
+
+  .package-benefits {
+    grid-template-columns: 1.03fr 1fr;
+    align-items: start;
+    gap: 4%;
+  }
+
+  .package-benefits li {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .package-benefits .package-inclusions {
+    padding-left: 8%;
+    gap: 14px;
+  }
+
+  .package-inclusions li::after {
+    left: 9px;
+  }
+
+  .package-extras {
+    margin-top: 24px;
+    padding-bottom: 4.4%;
+  }
+}
