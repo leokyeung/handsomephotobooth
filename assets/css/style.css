@@ -680,42 +680,45 @@ header.open .hamburger span:nth-child(4) {
     background-color: #f4f2f2;
 }
 .gallery-tabs {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: fit-content;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 390px;
     margin: 0 auto;
-}
-.gallery-tabs::-webkit-scrollbar {
-    display: none;
-}
-.gallery-tabs > .tab-indicator {
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    width: 140px;
-    height: 4px;
-    background-color: var(--primaryColor);
-    transition: left 0.25s ease;
+    padding: 4px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #e8e4e2;
 }
 .gallery-tabs > .tab {
-    flex-shrink: 0;
-    width: 140px;
-    padding: 0.5rem;
-    font-size: 1.25rem;
-    white-space: nowrap;
-    transition: color 0.25s ease;
-    cursor: pointer;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 2px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: #555159;
+    font-size: clamp(0.8125rem, 3.6vw, 0.9375rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
 }
-.gallery-tabs > .tab.active {
-    color: var(--primaryColor);
+.gallery-tabs > .tab[aria-pressed="true"] {
+    background: #ffe3cc;
+    color: #3a2820;
+    font-weight: 600;
 }
-.gallery-tabs > .tab:hover {
-    color: var(--primaryColor);
+.gallery-tabs > .tab:focus-visible {
+    outline: 2px solid #00747b;
+    outline-offset: 1px;
+}
+@media (hover: hover) {
+    .gallery-tabs > .tab[aria-pressed="false"]:hover {
+        background: #faf6f3;
+        color: #302722;
+    }
 }
 .galleries {
-    margin-top: 3rem;
+    margin-top: 2rem;
 }
 .gallery {
     display: none;
@@ -2280,21 +2283,15 @@ footer {
     .hero-section .hero-subtitle {
         font-size: 1.1rem;
     }
-    .gallery-tabs {
-        flex-direction: column;
-        width: auto;
-        margin: 0;
+    .gallery-section {
+        padding-top: 3rem;
     }
-    .gallery-tabs > .tab {
-        padding: 0.35rem 0;
-        width: auto;
-        border-bottom: 2px solid transparent;
+    .gallery-content h2 {
+        font-size: clamp(1.25rem, 6.6vw, 1.75rem);
+        letter-spacing: -0.025em;
     }
-    .gallery-tabs > .tab.active {
-        border-bottom: 2px solid var(--primaryColor);
-    }
-    .tab-indicator {
-        display: none;
+    .galleries {
+        margin-top: 1.25rem;
     }
     .event-slider-container {
         padding: 0 !important;
