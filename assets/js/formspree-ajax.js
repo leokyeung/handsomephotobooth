@@ -11,7 +11,9 @@
     if (!status) return;
     status.textContent = '';
     status.classList.remove('is-entered');
-    if (type === 'success' && title) {
+    if (message && message.nodeType) {
+      status.appendChild(message);
+    } else if (type === 'success' && title) {
       var heading = document.createElement('h3');
       var body = document.createElement('p');
       heading.textContent = title;
@@ -227,6 +229,21 @@
             }
           } catch (analyticsError) {
             // Analytics must never interrupt delivery of an accepted inquiry.
+          }
+          // Only the homepage supplies this template. Keep the submitted fields intact.
+          var template = form.parentElement.querySelector('template[data-inquiry-confirmation]');
+          if (template && status) {
+            var confirmation = template.content.cloneNode(true);
+            var firstName = subjectText(formData.get('Name'), 80).split(' ')[0];
+            if (firstName) confirmation.querySelector('h3').textContent = 'Thank You, ' + firstName + '!';
+            form.reset();
+            form.hidden = true;
+            showStatus(status, 'success', confirmation, null, true);
+            var bounds = status.getBoundingClientRect();
+            if (status.scrollIntoView && (bounds.top < 100 || bounds.bottom > window.innerHeight)) {
+              status.scrollIntoView({ block: 'center', behavior: 'instant' });
+            }
+            return;
           }
           prepareSuccessTransition(form);
           form.reset();
