@@ -23,7 +23,7 @@
             loopAdditionalSlides: 1,
             speed: swipeDuration,
             autoplay: {
-                delay: 2500,
+                delay: 3000,
                 waitForTransition: false,
                 disableOnInteraction: false,
             },
