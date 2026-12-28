@@ -125,9 +125,9 @@ connect-src 'self'
     <meta property="og:image:type" content="image/jpeg" />
 
     <!-- Stylesheets -->
-    <link rel="preload" href="./assets/css/style.css?v=20261227-event-size" as="style" />
+    <link rel="preload" href="./assets/css/style.css?v=20261227-contact" as="style" />
     <link rel="stylesheet" href="./assets/css/reset.css" />
-    <link rel="stylesheet" href="./assets/css/style.css?v=20261227-event-size" />
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261227-contact" />
     <link rel="stylesheet" href="./assets/css/swiper.css" />
 
     <!-- Font -->
@@ -1849,13 +1849,12 @@ connect-src 'self'
       <!-- FAQ Section End -->
 
       <!-- Contact Section -->
-      <section class="contact-section" id="contact">
-        <br /><br />
+      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
         <div class="container">
           <div class="contact-content">
-            <h2 class="gradient" data-aos="fade-in">Contact Us</h2>
+            <h2 id="contact-heading"><em>Contact</em> Us</h2>
             <p id="booked-notice" class="booked-notice-inline" hidden><strong>Fully booked:</strong> <span data-booked-dates></span></p>
-            <div class="contact-us" data-aos="zoom-in">
+            <div class="contact-us">
               <div class="contact-us-form">
                 <div
                   class="form-status"
@@ -1875,7 +1874,7 @@ connect-src 'self'
                 >
                   <input type="hidden" name="Submitted From" value="Home Page" />
                   <input type="text" name="_gotcha" autocomplete="off" tabindex="-1" aria-hidden="true" style="display:none" />
-                  <div class="row">
+                  <div class="inquiry-half">
                     <input
                       type="text"
                       placeholder="First & Last Name*"
@@ -1885,6 +1884,7 @@ connect-src 'self'
                   </div>
                   <input
                     type="email"
+                    class="inquiry-half"
                     placeholder="E-Mail*"
                     name="Email"
                     required
