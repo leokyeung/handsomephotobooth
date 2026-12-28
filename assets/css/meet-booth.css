@@ -303,9 +303,14 @@
     transform: rotate(1turn);
   }
 }
+@media (min-width: 901px) {
+  .booth-led span::before {
+    animation-duration: 10s;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .booth-led span::before {
-    /* Keep the color cycle on the stationary rim, at one third of its usual speed. */
+    /* Keep the slower color cycle on all screen sizes. */
     animation-duration: 15s;
   }
 }
