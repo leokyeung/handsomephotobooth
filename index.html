@@ -125,9 +125,9 @@ connect-src 'self'
     <meta property="og:image:type" content="image/jpeg" />
 
     <!-- Stylesheets -->
-    <link rel="preload" href="./assets/css/style.css?v=20261227-wedding-link" as="style" />
+    <link rel="preload" href="./assets/css/style.css?v=20261227-faq" as="style" />
     <link rel="stylesheet" href="./assets/css/reset.css" />
-    <link rel="stylesheet" href="./assets/css/style.css?v=20261227-wedding-link" />
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261227-faq" />
     <link rel="stylesheet" href="./assets/css/swiper.css" />
 
     <!-- Font -->
@@ -338,42 +338,42 @@ connect-src 'self'
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the booking process work?",
+            "name": "How do I book the photobooth?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Please complete the form below, and we'll send you a final quote. If you'd like to proceed, we'll provide an agreement to sign. A 50% deposit will be due to secure your date, and you'll receive a confirmation email with all booking details."
+              "text": "Send us your event details using the contact form below. We’ll email you a quote and, if you’re ready to book, an agreement. Sign it and pay a 50% deposit to reserve your date. We’ll confirm everything by email."
             }
           },
           {
             "@type": "Question",
-            "name": "Do you offer additional hours?",
+            "name": "Can I add extra hours?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, we do!"
+              "text": "Yes. Let us know how long you’d like the booth to run, and we’ll include the extra hours in your quote."
             }
           },
           {
             "@type": "Question",
-            "name": "What props come with the package?",
+            "name": "What props are included?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We offer 70+ props, including hats, signs, funny glasses, and playful accessories. We refresh the collection twice a year with new, on-trend favorites, so guests always have something fresh and fun to pose with."
+              "text": "We bring over 70 props, including signs, hats and funny glasses. We update the collection twice a year to keep up with new trends."
             }
           },
           {
             "@type": "Question",
-            "name": "Do you provide setup and breakdown?",
+            "name": "Are setup and breakdown included?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! Setup and breakdown are included in our package. Our team typically arrives one hour before your event for setup and stays afterward for breakdown once your rental period ends."
+              "text": "Yes. We usually arrive an hour before your event to set up and pack everything away after your rental ends."
             }
           },
           {
             "@type": "Question",
-            "name": "Can we customize the photobooth templates?",
+            "name": "Can we customize our prints?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Absolutely! Our talented designer creates personalized templates that match your event's theme and style. We offer a variety of pre designed templates or can create completely custom designs."
+              "text": "Yes. Choose a template from our gallery or have our designer create one from scratch to match your event."
             }
           },
           {
@@ -381,7 +381,7 @@ connect-src 'self'
             "name": "What areas do you serve?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We serve the entire San Francisco Bay Area including San Francisco, Oakland, San Jose, Alameda, San Leandro, and surrounding cities. Travel fees may apply for locations outside our standard service area. Contact us for specific location details."
+              "text": "We serve the San Francisco Bay Area, including Oakland, San Jose, Pleasanton, Alameda and San Leandro. Travel fees may apply outside our usual service area. Send us your venue address and we’ll confirm."
             }
           }
         ]
@@ -1801,102 +1801,48 @@ connect-src 'self'
       <!-- Gallery Section End -->
 
       <!-- FAQ Section -->
-      <section class="faq-section" id="faq">
-        <div class="container">
-          <div class="faq-content">
-            <h2 class="gradient">Frequently Asked Questions</h2>
-
-            <div class="faq-container">
-              <div class="faq-column">
-                <div class="faq-item">
-                  <div class="faq-question">
-                    <h4>How does the booking process work?</h4>
-                    <span class="faq-toggle">+</span>
-                  </div>
-                  <div class="faq-answer">
-                    <p>
-                      Please complete the form below, and we’ll send you a final
-                      quote. If you’d like to proceed, we’ll provide an
-                      agreement to sign. A 50% deposit will be due to secure
-                      your date, and you’ll receive a confirmation email with
-                      all booking details.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="faq-item">
-                  <div class="faq-question">
-                    <h4>Do you offer additional hours?</h4>
-                    <span class="faq-toggle">+</span>
-                  </div>
-                  <div class="faq-answer">
-                    <p>Yes, we do!</p>
-                  </div>
-                </div>
-
-                <div class="faq-item">
-                  <div class="faq-question">
-                    <h4>What props come with the package?</h4>
-                    <span class="faq-toggle">+</span>
-                  </div>
-                  <div class="faq-answer">
-                    <p>
-                      We offer 70+ props, including hats, signs, funny glasses,
-                      and playful accessories. We refresh the collection twice
-                      a year with new, on-trend favorites, so guests always have
-                      something fresh and fun to pose with.
-                    </p>
-                  </div>
-                </div>
+      <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading"><em>Frequently Asked</em> Questions</h2>
+        <div class="faq-container">
+          <div class="faq-column">
+            <details class="faq-item" name="home-faq">
+              <summary>How do I book the photobooth?</summary>
+              <div class="faq-answer">
+                <p>Send us your event details using the contact form below. We’ll email you a quote and, if you’re ready to book, an agreement. Sign it and pay a 50% deposit to reserve your date. We’ll confirm everything by email.</p>
               </div>
-
-              <div class="faq-column">
-                <div class="faq-item">
-                  <div class="faq-question">
-                    <h4>Do you provide setup and breakdown?</h4>
-                    <span class="faq-toggle">+</span>
-                  </div>
-                  <div class="faq-answer">
-                    <p>
-                      Yes! Setup and breakdown are included in our package. Our
-                      team typically arrives one hour before your event for
-                      setup and stays afterward for breakdown once your rental
-                      period ends.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="faq-item">
-                  <div class="faq-question">
-                    <h4>Can we customize the photobooth templates?</h4>
-                    <span class="faq-toggle">+</span>
-                  </div>
-                  <div class="faq-answer">
-                    <p>
-                      Absolutely! Our talented designer creates personalized
-                      templates that match your event's theme and style. We
-                      offer a variety of pre designed templates or can create
-                      completely custom designs.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="faq-item">
-                  <div class="faq-question">
-                    <h4>What areas do you serve?</h4>
-                    <span class="faq-toggle">+</span>
-                  </div>
-                  <div class="faq-answer">
-                    <p>
-                      We serve the entire San Francisco Bay Area including San
-                      Francisco, Oakland, San Jose, <a href="./pleasanton-photo-booth-rental.html">Pleasanton</a>, <a href="./alameda-photo-booth-rental.html">Alameda</a>, <a href="./san-leandro-photo-booth-rental.html">San Leandro</a>, and surrounding cities.
-                      Travel fees may apply for locations outside our standard
-                      service area. Contact us for specific location details.
-                    </p>
-                  </div>
-                </div>
+            </details>
+            <details class="faq-item" name="home-faq">
+              <summary>Can I add extra hours?</summary>
+              <div class="faq-answer">
+                <p>Yes. Let us know how long you’d like the booth to run, and we’ll include the extra hours in your quote.</p>
               </div>
-            </div>
+            </details>
+            <details class="faq-item" name="home-faq">
+              <summary>What props are included?</summary>
+              <div class="faq-answer">
+                <p>We bring over 70 props, including signs, hats and funny glasses. We update the collection twice a year to keep up with new trends.</p>
+              </div>
+            </details>
+          </div>
+          <div class="faq-column">
+            <details class="faq-item" name="home-faq">
+              <summary>Are setup and breakdown included?</summary>
+              <div class="faq-answer">
+                <p>Yes. We usually arrive an hour before your event to set up and pack everything away after your rental ends.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="home-faq">
+              <summary>Can we customize our prints?</summary>
+              <div class="faq-answer">
+                <p>Yes. Choose a template from our gallery or have our designer create one from scratch to match your event.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="home-faq">
+              <summary>What areas do you serve?</summary>
+              <div class="faq-answer">
+                <p>We serve the San Francisco Bay Area, including Oakland, San Jose, <a href="./pleasanton-photo-booth-rental.html">Pleasanton</a>, <a href="./alameda-photo-booth-rental.html">Alameda</a> and <a href="./san-leandro-photo-booth-rental.html">San Leandro</a>. Travel fees may apply outside our usual service area. Send us your venue address and we’ll confirm.</p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -2089,7 +2035,7 @@ connect-src 'self'
       }).init();
     </script>
     <script src="./assets/js/navigation.js?v=20261226-contact"></script>
-    <script src="./assets/js/script.js?v=20261227-rotation"></script>
+    <script src="./assets/js/script.js?v=20261227-faq"></script>
     <script src="./assets/js/formspree-ajax.js?v=20261225e"></script>
     <script src="./assets/js/availability.js?v=20261124-blocked"></script>
     <script src="./assets/js/copyright-year.js"></script>

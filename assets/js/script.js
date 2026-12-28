@@ -210,26 +210,6 @@
         setTimeout(typeText, 1000); // Delay before starting typing
     });
 
-    // FAQ Functionality
-    const faqQuestions = document.querySelectorAll('.faq-question');
-    
-    faqQuestions.forEach((question) => {
-        question.addEventListener('click', () => {
-            const faqItem = question.parentElement;
-            const isActive = faqItem.classList.contains('active');
-            
-            // Close all other FAQ items
-            document.querySelectorAll('.faq-item').forEach((item) => {
-                item.classList.remove('active');
-            });
-            
-            // Toggle current FAQ item
-            if (!isActive) {
-                faqItem.classList.add('active');
-            }
-        });
-    });
-     
     // Slow down video playback speed
     const boothVideo = document.getElementById('myVideo');
     if (boothVideo) {
