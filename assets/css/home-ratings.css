@@ -1,0 +1,142 @@
+/* Homepage ratings sit between the booth and package sections. */
+.home-page .review-strip {
+  max-width: none;
+  padding: clamp(32px, 4.9vw, 54px) 2.4% clamp(24px, 3.8vw, 42px);
+  background:
+    radial-gradient(ellipse at top left, #fff2e3a1, transparent 53%),
+    radial-gradient(ellipse at bottom right, #ffefde91, transparent 52%),
+    var(--ivory);
+  color: #281d18;
+  font: 400 15px/1.4 "DM Sans", Arial, sans-serif;
+}
+
+.review-strip h2 {
+  margin-bottom: clamp(29px, 4.6vw, 46px);
+  font: 400 clamp(36px, 5.42vw, 54px)/1.15 var(--hero-serif);
+  letter-spacing: -.045em;
+}
+
+.review-strip h2 em {
+  color: #a36039;
+  font-style: italic;
+  letter-spacing: inherit;
+}
+
+.review-strip .review-platforms {
+  max-width: 1000px;
+  margin-inline: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.review-strip .review-platform {
+  --review-link: #99572e;
+  padding: 0;
+}
+
+.review-strip .review-brand {
+  height: 38px;
+  margin: 0;
+  line-height: 1;
+}
+
+.review-strip .review-brand img {
+  width: 114px;
+  height: auto;
+}
+
+.review-strip .review-brand span { letter-spacing: inherit; }
+
+.review-strip .review-platform--wire .review-brand {
+  color: #007e87;
+  gap: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+
+.review-strip .review-platform--wire img { width: 31px; mix-blend-mode: multiply; }
+.review-strip .review-platform--yelp .review-brand {
+  color: #171717;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -.065em;
+  gap: 2px;
+}
+
+.review-strip .review-platform--yelp img { width: 24px; transform: translateY(-8%); }
+.review-strip .review-platform--google img { width: 94px; transform: translateY(8%); }
+
+.review-strip .review-rating {
+  display: block;
+  min-height: 0;
+  margin-top: 12px;
+}
+
+.review-strip .review-rating strong {
+  display: block;
+  color: #885939;
+  font: 400 clamp(32px, 4.31vw, 43px)/1.13 var(--hero-serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.05em;
+}
+
+.review-strip .review-stars {
+  justify-content: center;
+  gap: 3px;
+  margin: 11px 0 7px;
+  color: #d5a044;
+  font-size: 17px;
+}
+
+.review-strip .review-count {
+  font: inherit;
+  color: #65574e;
+  letter-spacing: -.01em;
+}
+
+.review-strip .review-links {
+  width: 100%;
+  gap: .6em;
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+.review-strip .review-links a { padding-inline: 0; white-space: nowrap; }
+.review-strip .review-links a span { letter-spacing: -.025em; text-decoration: none; }
+.review-strip .review-links a:hover span,
+.review-strip .review-links a:focus-visible span { text-decoration: underline; }
+.review-strip .review-links a i { font-size: .92em; transform: rotate(45deg); }
+.review-strip .review-links a + a::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  margin-right: .6em;
+  background: #c89c77;
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .home-page .review-strip { padding: 32px 3.2% 19px; }
+  .review-strip h2 { font-size: min(8.18vw, 40px); }
+  .review-strip .review-platforms {
+    max-width: 500px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+}
+
+@media (max-width: 960px) {
+  .home-page .review-strip { font-size: clamp(12px, 3.62vw, 14px); }
+  .review-strip .review-brand { height: 30px; }
+  .review-strip .review-brand img { width: min(24vw, 94px); }
+  .review-strip .review-platform--wire .review-brand { font-size: min(4.47vw, 17px); }
+  .review-strip .review-platform--wire img { width: min(7vw, 27px); }
+  .review-strip .review-platform--yelp .review-brand { font-size: min(7.74vw, 30px); }
+  .review-strip .review-platform--yelp img { width: min(5.5vw, 21px); }
+  .review-strip .review-platform--google img { width: min(20.6vw, 81px); }
+  .review-strip .review-rating { margin-top: 10px; }
+  .review-strip .review-rating strong { font-size: min(8.45vw, 33px); }
+  .review-strip .review-stars { font-size: min(4.1vw, 16px); margin: 10px 0 6px; }
+  .review-strip .review-links { font-size: clamp(11px, 3.37vw, 13px); }
+}
