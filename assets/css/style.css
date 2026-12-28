@@ -1308,6 +1308,8 @@ header.open .hamburger span:nth-child(4) {
 
 #contact-form :is(input, select, textarea):focus {
     border-color: #a36039;
+    outline: 2px solid #a36039;
+    outline-offset: -1px;
     box-shadow: 0 0 0 3px #f5cfab59;
 }
 
