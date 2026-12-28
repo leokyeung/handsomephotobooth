@@ -42,11 +42,10 @@
             },
         });
 
-        // Keep the opening photo in place until the gallery enters the viewport.
+        // Pause offscreen or for keyboard focus. A resting mouse should not stop rotation.
         let visible = !("IntersectionObserver" in window);
-        let hovering = false;
         function updateRotation() {
-            if (!visible || hovering || eventGallery.querySelector(":focus-visible")) {
+            if (!visible || eventGallery.querySelector(":focus-visible")) {
                 slider.autoplay.stop();
             } else {
                 slider.autoplay.start();
@@ -59,14 +58,6 @@
                 updateRotation();
             }).observe(eventGallery);
         }
-        eventGallery.addEventListener("pointerenter", (event) => {
-            hovering = event.pointerType === "mouse";
-            updateRotation();
-        });
-        eventGallery.addEventListener("pointerleave", () => {
-            hovering = false;
-            updateRotation();
-        });
         eventGallery.addEventListener("focusin", updateRotation);
         eventGallery.addEventListener("focusout", () => requestAnimationFrame(updateRotation));
 
