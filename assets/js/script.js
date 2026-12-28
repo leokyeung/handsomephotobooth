@@ -10,6 +10,12 @@
             });
         });
     });
+    // Escape can reveal a focus ring on a clicked thumbnail. Keep focus for keyboard activation.
+    document.querySelectorAll(".gallery-section .gallery-item").forEach((thumbnail) => {
+        thumbnail.addEventListener("click", (event) => {
+            if (event.detail > 0) thumbnail.blur();
+        });
+    });
     const eventGallery = document.querySelector(".event-slider-container");
     if (eventGallery && typeof Swiper !== "undefined") {
         // Use the same duration for the track and its two side previews.
