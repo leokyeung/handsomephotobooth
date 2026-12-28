@@ -924,12 +924,26 @@ header.open .hamburger span:nth-child(4) {
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+.event-slider .swiper-wrapper,
+.event-slider.swiper-initialized .event-img {
+    transition-timing-function: cubic-bezier(.35, .04, .24, 1);
+}
+
+.event-slider.swiper-initialized .event-img {
+    transition-property: transform, opacity;
+    transition-duration: var(--event-swipe);
+}
+
+/* Keep the swipe but reveal the previews without zooming the photos. */
+@media (prefers-reduced-motion: reduce) {
     .event-slider.swiper-initialized .event-img {
-        transition: transform .51s cubic-bezier(.22,.72,.2,1), opacity .51s ease;
+        transform: none;
+        clip-path: inset(9%);
+        transition-property: clip-path, opacity;
     }
-    .event-slider .swiper-wrapper {
-        transition-timing-function: cubic-bezier(.22,.72,.2,1);
+    .event-slider.swiper-initialized .swiper-slide-active .event-img,
+    .event-slider.swiper-initialized .swiper-slide-duplicate-active .event-img {
+        clip-path: inset(0);
     }
 }
 

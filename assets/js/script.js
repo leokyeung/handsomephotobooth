@@ -12,15 +12,16 @@
     });
     const eventGallery = document.querySelector(".event-slider-container");
     if (eventGallery && typeof Swiper !== "undefined") {
-        // Reduce Motion removes the slide transition, not the photo timer.
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        // Use the same duration for the track and its two side previews.
+        const swipeDuration = 650;
+        eventGallery.style.setProperty("--event-swipe", swipeDuration + "ms");
         const slider = new Swiper(eventGallery.querySelector(".event-slider"), {
             slidesPerView: 1,
             // Pull the scaled previews closer, leaving a narrow gap beside the photo.
             spaceBetween: "-7%",
             loop: true,
             loopAdditionalSlides: 1,
-            speed: reducedMotion.matches ? 0 : 510,
+            speed: swipeDuration,
             autoplay: {
                 delay: 2500,
                 waitForTransition: false,
@@ -68,9 +69,6 @@
         });
         eventGallery.addEventListener("focusin", updateRotation);
         eventGallery.addEventListener("focusout", () => requestAnimationFrame(updateRotation));
-        reducedMotion.addEventListener("change", () => {
-            slider.params.speed = reducedMotion.matches ? 0 : 510;
-        });
 
         eventGallery.addEventListener("keydown", (event) => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
