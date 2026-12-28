@@ -795,7 +795,7 @@ header.open .hamburger span:nth-child(4) {
 }
 
 .previous-event-section {
-    --event-width: 68%;
+    --event-width: 47.6%;
     --event-inset: 7%;
     --event-button: 34px;
     padding: min(5vw, 60px) 0 min(4vw, 56px);
