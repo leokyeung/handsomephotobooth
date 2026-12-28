@@ -146,6 +146,12 @@ function visit(path, previous, referrer) {
       } else {
         assert.equal(form.hidden, true);
         assert.equal(status.classList.contains('form-status-success'), true);
+        if (file === 'index.html') {
+          assert.equal(status.querySelector('h3').textContent, 'Thank You, Jessica!');
+          assert.equal(status.querySelector('p').textContent,
+            'We’ve received your inquiry and will get back to you within 12 hours.');
+          assert.equal(status.querySelector('a').href, 'https://www.instagram.com/handsomephotobooth/');
+        }
         if (result === 'success') {
           assert.deepEqual(JSON.parse(JSON.stringify(events)), [['event', 'generate_lead', { form_id: form.id || 'quote-inquiry', form_location: pagePath }]]);
           assert.ok(!JSON.stringify(events).includes('test@example'));
