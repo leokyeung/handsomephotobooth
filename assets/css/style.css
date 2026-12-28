@@ -737,18 +737,11 @@ header.open .hamburger span:nth-child(4) {
 }
 .gallery-item {
     display: block;
-    aspect-ratio: var(--first-row);
+    aspect-ratio: 6 / 5;
     overflow: hidden;
     border-radius: 7px;
     background: #f4ebdd;
     box-shadow: 0 2px 5px #3721100b, 0 5px 13px #3721100b;
-}
-/* The last four prints in each collection have wider layouts. */
-#gallery-wedding { --first-row: 1.06; --second-row: 1.38; }
-#gallery-corporate { --first-row: 1.27; --second-row: 1.45; }
-#gallery-parties { --first-row: 1.24; --second-row: 1.42; }
-.gallery-item:nth-child(n+5) {
-    aspect-ratio: var(--second-row);
 }
 .gallery-item picture,
 .gallery-item img {
@@ -790,9 +783,6 @@ header.open .hamburger span:nth-child(4) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: min(3vw, 18px);
     }
-    #gallery-wedding .gallery-item:nth-child(-n+2) { aspect-ratio: .94; }
-    #gallery-wedding .gallery-item:nth-child(3),
-    #gallery-wedding .gallery-item:nth-child(4) { aspect-ratio: 1.19; }
 }
 
 .previous-event-section {
