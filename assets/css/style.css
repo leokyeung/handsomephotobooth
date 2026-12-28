@@ -694,7 +694,8 @@ header.open .hamburger span:nth-child(4) {
     font: 400 min(7.9vw, 54px)/1.2 var(--hero-serif);
     letter-spacing: -.045em;
 }
-.gallery-content h2 em {
+.gallery-content h2 em,
+.contact-content h2 em {
     font-style: italic;
     color: #a36039;
 }
