@@ -2667,6 +2667,12 @@ footer {
     background: #fffefa;
 }
 
+/* Hide the black edge pixels in Roslyn’s source photo inside the same frame. */
+.client-photo-trim {
+    clip-path: inset(2%);
+    transform: scale(1.04);
+}
+
 .client-story figcaption {
     display: flex;
     align-items: center;

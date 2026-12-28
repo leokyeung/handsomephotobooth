@@ -90,14 +90,16 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 1.5em;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6em;
   margin-top: 1.2em;
   border-radius: 3em;
   background: var(--champagne);
   font-size: 1.1em;
   line-height: 1.2;
   font-weight: 700;
-  padding: 1em 1.5em;
+  padding: 1em 1.95em;
   color: #1a111a;
 }
 .booth-cta svg {
@@ -359,7 +361,6 @@
     font-size: 1em;
     align-self: center;
     margin-top: 0.85em;
-    gap: 1em;
-    padding: 0.95em 1.25em;
+    padding: 0.95em 1.45em;
   }
 }
