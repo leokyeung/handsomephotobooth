@@ -1,0 +1,182 @@
+.home-footer {
+  padding: clamp(36px, 4.7vw, 58px) 5.25% 0;
+  color: var(--ivory);
+  background: radial-gradient(ellipse at 24% -20%, #3b291e, #221913 36%, transparent 74%), #110f0d;
+  font: 400 clamp(14px, 1.6vw, 16px)/1.45 "DM Sans", Arial, sans-serif;
+}
+
+.footer-inner {
+  max-width: 1140px;
+  margin: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.57fr 1.08fr .78fr;
+  gap: 5.7%;
+  align-items: center;
+  padding-bottom: clamp(32px, 4.6vw, 54px);
+}
+
+.home-footer a:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 4px;
+}
+
+.footer-instagram,
+.footer-highlights a,
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-instagram {
+  gap: 22px;
+}
+
+.footer-highlights {
+  display: flex;
+  gap: clamp(14px, 2.34vw, 26px);
+}
+
+.footer-highlights a {
+  gap: .54em;
+  font-size: .94em;
+  font-weight: 500;
+}
+
+.footer-highlights a:hover,
+.footer-links a:hover {
+  color: var(--champagne);
+}
+
+.highlight-cover {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(66px, 9.5vw, 94px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(35deg, #ffbf64 6%, #fa5463 43%, #ce3380 63%, #9252ca);
+}
+
+.highlight-cover img {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: cover;
+  border-radius: inherit;
+  border: 3px solid #211913;
+}
+
+.footer-highlights a:not(:first-child) img {
+  filter: brightness(.5);
+}
+
+.highlight-cover svg {
+  position: relative;
+  width: 36%;
+  filter: drop-shadow(0 1px 3px #000b);
+  color: var(--ivory);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .highlight-cover { transition: transform .22s ease; }
+  .footer-highlights a:is(:hover, :focus-visible) .highlight-cover {
+    transform: translateY(-3px) scale(1.055);
+  }
+}
+
+.footer-follow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .86em;
+  padding: .57em 1.45em;
+  border-radius: 60px;
+  background: var(--champagne);
+  color: #231811;
+  line-height: 1.24;
+  text-align: center;
+  letter-spacing: -.015em;
+  min-height: 46px;
+}
+
+.footer-follow:hover { background: #ffead7; }
+.footer-follow svg { width: 1.8em; height: 1.8em; }
+.footer-follow .footer-arrow { display: none; }
+.footer-follow span { font-size: .84em; color: #6a4934; }
+.footer-follow strong {
+  display: block;
+  font-size: 1.19em;
+  font-weight: 600;
+  margin-top: .1em;
+  color: #231811;
+}
+
+.footer-links {
+  align-items: flex-start;
+  gap: .68em;
+  color: #f4ece4;
+}
+
+.footer-links h3 {
+  color: var(--ivory);
+  font: 400 clamp(21px, 3.05vw, 28px)/1.2 var(--hero-serif);
+  letter-spacing: -.035em;
+  margin: 0 0 .5em;
+}
+
+.footer-links em {
+  color: var(--champagne);
+  font-style: italic;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.home-footer .copyright { margin: 0; }
+.home-footer .copyright p {
+  border-top: 1px solid rgb(255 220 189 / 20%);
+  padding: clamp(18px, 2.8vw, 30px) 0;
+  color: #bfb1a6;
+  font: 400 clamp(12px, 1.65vw, 14px)/1.6 "DM Sans", Arial, sans-serif;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .home-footer { padding: 28px 6% 0; font-size: clamp(13px, 3.75vw, 16px); }
+  .footer-grid {
+    max-width: 480px;
+    margin: auto;
+    grid-template-columns: 1.23fr 1fr;
+    gap: 26px 4vw;
+    align-items: start;
+    padding-bottom: 21px;
+  }
+  .footer-instagram { grid-column: 1 / -1; }
+  .footer-highlights, .footer-follow strong { display: none; }
+  .footer-follow { gap: .59em; padding: .75em 1.35em; font-size: 15px; font-weight: 600; }
+  .footer-follow span { font: inherit; color: inherit; }
+  .footer-follow svg { width: 1.42em; height: 1.42em; }
+  .footer-follow .footer-arrow { display: block; width: 1.1em; height: 1.1em; }
+  .footer-links { gap: 0; }
+  .footer-links h3 { font-size: min(5.05vw, 24px); margin-bottom: 9px; }
+  .footer-links a { display: flex; align-items: center; min-height: 36px; }
+  .home-footer .copyright p {
+    padding: 18px 0;
+    font-size: clamp(11px, 2.95vw, 12px);
+    letter-spacing: -.018em;
+    text-wrap: balance;
+  }
+}
+
+@media (pointer: coarse) {
+  .footer-links { gap: 0; }
+  .footer-links a { display: flex; align-items: center; min-height: 44px; }
+}
