@@ -63,7 +63,6 @@
   letter-spacing: normal;
 }
 
-/* Both 86 × 261 strips come from the same 480 × 320 wedding gallery image. */
 .package-prints {
   position: absolute;
   right: 0;
@@ -80,8 +79,7 @@
   position: absolute;
   width: 45%;
   aspect-ratio: 86 / 261;
-  background: #fefdf9 url("../images/thumbnails/gallery/sample/2ba-480.webp") no-repeat;
-  background-size: 558.14% 122.61%;
+  background: #fff center / contain no-repeat;
   box-shadow: 0 1px 2px #13070460, 0 8px 18px #0008, 0 20px 40px #0004;
 }
 
@@ -89,14 +87,14 @@
   left: 4%;
   top: -1%;
   transform: rotate(-12deg);
-  background-position: 10.66% 44%;
+  background-image: url("../images/package/wedding-couple.webp");
 }
 
 .package-prints::after {
   right: 4%;
   top: 2%;
   transform: rotate(10deg);
-  background-position: 63.2% 44%;
+  background-image: url("../images/package/wedding-guests.webp");
 }
 
 .package-card h3 {
