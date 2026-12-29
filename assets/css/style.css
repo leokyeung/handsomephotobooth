@@ -1349,10 +1349,9 @@ header.open .hamburger span:nth-child(4) {
 
 #contact-form .btn:not(:disabled)::before {
     content: "";
-    width: 26px;
+    width: 53px;
     height: 26px;
-    background-color: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 2 2 9.5 10 14l4.5 8L22 2ZM10 14 22 2' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: url("../images/inquiry-sparkle-trail.svg") center / contain no-repeat;
 }
 
 #contact-form .btn:disabled {
