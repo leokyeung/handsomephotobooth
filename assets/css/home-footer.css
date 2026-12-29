@@ -107,7 +107,7 @@
 
 .footer-follow:hover { background: #ffead7; }
 .footer-follow svg { width: 1.8em; height: 1.8em; }
-.footer-follow .footer-arrow { display: none; }
+.footer-photos, .footer-follow .footer-arrow { display: none; }
 .footer-follow span { font-size: .84em; color: #6a4934; }
 .footer-follow strong {
   display: block;
@@ -160,11 +160,35 @@
     padding-bottom: 21px;
   }
   .footer-instagram { grid-column: 1 / -1; }
-  .footer-highlights, .footer-follow strong { display: none; }
-  .footer-follow { gap: .59em; padding: .75em 1.35em; font-size: 15px; font-weight: 600; }
+  .footer-highlights, .footer-follow strong, .footer-instagram-icon { display: none; }
+  .footer-follow {
+    gap: 9px;
+    padding: 0;
+    background: transparent;
+    color: var(--champagne);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+  }
+  .footer-follow:is(:hover, :active) {
+    background: transparent;
+    color: var(--ivory);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .footer-follow span { font: inherit; color: inherit; }
-  .footer-follow svg { width: 1.42em; height: 1.42em; }
-  .footer-follow .footer-arrow { display: block; width: 1.1em; height: 1.1em; }
+  .footer-photos { display: flex; flex: none; margin-right: 3px; }
+  .footer-photos img {
+    width: clamp(30px, 9vw, 34px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1.5px solid #2d2018;
+  }
+  .footer-photos img + img { margin-left: -10px; }
+  .footer-follow .footer-arrow { display: block; flex: none; width: 15px; height: 15px; }
   .footer-links { gap: 0; }
   .footer-links h3 { font-size: min(5.05vw, 24px); margin-bottom: 9px; }
   .footer-links a { display: flex; align-items: center; min-height: 36px; }
