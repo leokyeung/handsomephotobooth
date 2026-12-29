@@ -258,24 +258,22 @@
     width: 100%;
     aspect-ratio: 1;
     background: conic-gradient(
-      from 0deg,
-      #00dfff 0deg,
-      #00ffea 26deg,
-      #38ffbb 65deg,
-      #91ffad 89deg,
-      #ffaf66 114deg,
-      #ff518e 146deg,
-      #ff39b9 181deg,
-      #de3cff 222deg,
-      #843fff 258deg,
-      #3062ff 290deg,
-      #00adff 320deg,
-      #50faff 340deg,
-      #f2ffff 346deg,
-      #43ffff 351deg,
-      #00dfff 360deg
+      #19defe 0deg,
+      #18f6ec 27deg,
+      #33ffc2 59deg,
+      #96ff9e 86deg,
+      #ffce6d 110deg,
+      #ff687d 137deg,
+      #ff439f 164deg,
+      #ff3fbf 190deg,
+      #df44ff 221deg,
+      #9247ff 253deg,
+      #5064ff 282deg,
+      #198fff 310deg,
+      #15c4ff 338deg,
+      #19defe 360deg
     );
-    animation: booth-rim 5s linear infinite;
+    animation: booth-rim 5s linear -0.91s infinite;
     transform-origin: 50% 50%;
   }
   .booth-led.aura {
@@ -287,17 +285,17 @@
   .booth-led.spill {
     --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='28' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
     filter: blur(1.95cqw);
-    opacity: 0.54;
+    opacity: 0.64;
   }
   .booth-led.edge {
-    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='11' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
+    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='9.5' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
+    filter: blur(0.055cqw) brightness(1.17);
   }
+  /* Use the same moving color for the soft halo and the sharp edge. */
   .booth-led.filament {
-    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='3.4' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
-    opacity: 0.57;
-  }
-  .booth-led.filament span::before {
-    background: conic-gradient(from 0deg, #ceffff, #dcfff2, #ffe3cc, #ffdef2, #f2dfff, #d5dcff, #ceffff);
+    --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 768'%3E%3Cpath fill='none' stroke='white' stroke-width='11' d='M325 67 L654 52 C674 51 685.5 63 685.5 84 L684 599 C684 619 672 631.6 653 631.6 L323 630 C305 629.5 293.6 618 293.6 599 L294.4 100 C294.4 81 306 68 325 67 Z'/%3E%3C/svg%3E");
+    filter: blur(0.64cqw) brightness(1.15);
+    opacity: 0.55;
   }
 }
 @keyframes booth-rim {
