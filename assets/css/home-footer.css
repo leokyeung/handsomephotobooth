@@ -33,6 +33,7 @@
 }
 
 .footer-instagram {
+  --instagram-ring: linear-gradient(35deg, #ffbf64 6%, #fa5463 43%, #ce3380 63%, #9252ca);
   gap: 22px;
 }
 
@@ -59,7 +60,7 @@
   width: clamp(66px, 9.5vw, 94px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(35deg, #ffbf64 6%, #fa5463 43%, #ce3380 63%, #9252ca);
+  background: var(--instagram-ring);
 }
 
 .highlight-cover img {
@@ -185,7 +186,10 @@
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 50%;
-    border: 1.5px solid #2d2018;
+    padding: 1.5px;
+    border: 2px solid transparent;
+    background: linear-gradient(#211913, #211913) padding-box, var(--instagram-ring) border-box;
+    box-shadow: 0 0 0 1px #211913;
   }
   .footer-photos img + img { margin-left: -10px; }
   .footer-follow .footer-arrow { display: block; flex: none; width: 15px; height: 15px; }
