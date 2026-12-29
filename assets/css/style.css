@@ -1351,6 +1351,8 @@ header.open .hamburger span:nth-child(4) {
     content: "";
     width: 53px;
     height: 26px;
+    /* Let the sparkle trail hang left so the plane and label sit closer to center. */
+    margin-inline-start: -32px;
     background: url("../images/inquiry-sparkle-trail.svg") center / contain no-repeat;
 }
 
